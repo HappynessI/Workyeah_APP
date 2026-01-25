@@ -4,7 +4,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Sparkles, Users2, Pencil, FileText, ImageIcon, Sheet, Palette, Video, Archive, Paperclip, Send, Settings } from "lucide-react"
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog"
+import { Sparkles, Users2, Pencil, FileText, ImageIcon, Sheet, Palette, Video, Archive, Paperclip, Send, Settings, Share2, UserPlus, Languages, Copy, Link, Mail, QrCode } from "lucide-react"
 import type { Scenario } from "@/app/page"
 import { useState, useRef, useEffect } from "react"
 import { TerminologyTooltip } from "@/components/ui/terminology-tooltip"
@@ -25,6 +26,10 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
   const [groupName, setGroupName] = useState("")
   const [userMessages, setUserMessages] = useState<ChatMessage[]>([])
   const [messageInput, setMessageInput] = useState("")
+  const [showInviteModal, setShowInviteModal] = useState(false)
+  const [showShareModal, setShowShareModal] = useState(false)
+  const [showTranslationModal, setShowTranslationModal] = useState(false)
+  const [inviteType, setInviteType] = useState<"community" | "friend">("community")
   const inputRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -47,10 +52,11 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
         name: "近代史报告项目组",
         status: "进行中",
         memberCount: 4,
+        leader: "萧祷",
         members: [
-          { name: "古德奈特", initials: "古", role: "队长", persona: "专家型", workload: 30, color: "emerald" },
-          { name: "萧祷", initials: "萧", persona: "新手型", workload: 65, color: "blue" },
-          { name: "一墨乾行", initials: "一", persona: "协作型", workload: 55, color: "purple" },
+          { name: "萧祷", initials: "萧", role: "队长", avatar: "/xd.jpg", persona: "新手型", workload: 65, color: "blue" },
+          { name: "古德奈特", initials: "古", avatar: "/gdnt.jpg", persona: "专家型", workload: 30, color: "emerald" },
+          { name: "一墨乾行", initials: "一", avatar: "/ymqx.jpg", persona: "协作型", workload: 55, color: "purple" },
         ],
       }
     } else if (scenario === "business") {
@@ -58,10 +64,11 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
         name: "营销分析项目组",
         status: "正常",
         memberCount: 4,
+        leader: "一墨乾行",
         members: [
-          { name: "古德奈特", initials: "古", role: "队长", persona: "专家型", workload: 40, color: "emerald" },
-          { name: "萧祷", initials: "萧", persona: "数据型", workload: 75, color: "blue" },
-          { name: "一墨乾行", initials: "一", persona: "视觉型", workload: 50, color: "purple" },
+          { name: "一墨乾行", initials: "一", role: "队长", avatar: "/ymqx.jpg", persona: "视觉型", workload: 50, color: "purple" },
+          { name: "古德奈特", initials: "古", avatar: "/gdnt.jpg", persona: "专家型", workload: 40, color: "emerald" },
+          { name: "萧祷", initials: "萧", avatar: "/xd.jpg", persona: "数据型", workload: 75, color: "blue" },
         ],
       }
     } else {
@@ -69,10 +76,11 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
         name: "智慧养老 App 项目组",
         status: "正常",
         memberCount: 5,
+        leader: "古德奈特",
         members: [
-          { name: "古德奈特", initials: "古", role: "队长", persona: "专家型", workload: 30, color: "emerald" },
-          { name: "萧祷", initials: "萧", persona: "新手型", workload: 35, color: "blue" },
-          { name: "一墨乾行", initials: "一", persona: "视觉型", workload: 85, color: "purple" },
+          { name: "古德奈特", initials: "古", role: "队长", avatar: "/gdnt.jpg", persona: "专家型", workload: 30, color: "emerald" },
+          { name: "萧祷", initials: "萧", avatar: "/xd.jpg", persona: "新手型", workload: 35, color: "blue" },
+          { name: "一墨乾行", initials: "一", avatar: "/ymqx.jpg", persona: "视觉型", workload: 85, color: "purple" },
         ],
       }
     }
@@ -82,10 +90,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
   
   // Initialize group name from project info
   useEffect(() => {
-    if (!groupName) {
-      setGroupName(projectInfo.name)
-    }
-  }, [projectInfo.name, groupName])
+    setGroupName(projectInfo.name)
+  }, [projectInfo.name])
 
   const handleSendMessage = () => {
     if (!messageInput.trim()) return
@@ -93,6 +99,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
     const now = new Date()
     const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`
 
+    // 古德奈特始终是当前用户（发送消息的人）
     const newMessage: ChatMessage = {
       id: Date.now().toString(),
       sender: "古德奈特",
@@ -184,7 +191,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
               {projectInfo.members.map((member, index) => (
                 <div key={index} className="flex items-center gap-3 rounded-lg p-2 hover:bg-slate-50">
                   <Avatar className="h-10 w-10">
-                    <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
+                    {member.avatar && <AvatarImage src={member.avatar} />}
+                    <AvatarFallback className="bg-blue-600 text-white">{member.initials}</AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
@@ -223,13 +231,41 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             {/* 操作按钮 */}
             <div className="border-t border-slate-200 p-2 space-y-1">
+              {scenario === "default" && (
+                <>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-base text-black hover:bg-slate-50"
+                    onClick={() => {
+                      setMemberMenuOpen(false)
+                      setShowInviteModal(true)
+                    }}
+                  >
+                    <UserPlus className="h-4 w-4 mr-2" />
+                    邀请新成员
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-base text-black hover:bg-slate-50"
+                    onClick={() => {
+                      setMemberMenuOpen(false)
+                      setShowShareModal(true)
+                    }}
+                  >
+                    <Share2 className="h-4 w-4 mr-2" />
+                    项目分享
+                  </Button>
+                </>
+              )}
               <Button
                 variant="ghost"
                 className="w-full justify-start text-base text-black hover:bg-slate-50"
+                onClick={() => {
+                  setMemberMenuOpen(false)
+                  setShowTranslationModal(true)
+                }}
               >
-                + 邀请新成员
-              </Button>
-              <Button variant="ghost" className="w-full justify-start text-base text-black hover:bg-slate-50">
+                <Languages className="h-4 w-4 mr-2" />
                 设置 AI 翻译偏好
               </Button>
               <Button variant="ghost" className="w-full justify-start text-base text-red-600 hover:bg-red-50">
@@ -257,7 +293,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
-                  <span className="text-base font-medium text-slate-900">萧祷</span>
+                  <span className="text-base font-medium text-slate-900">萧祷（队长）</span>
                   <span className="text-sm text-slate-500">下午2:15</span>
                 </div>
                 <div className="w-fit rounded-lg border border-slate-200 px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
@@ -317,7 +353,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
-                  <span className="text-base font-medium text-slate-900">萧祷</span>
+                  <span className="text-base font-medium text-slate-900">萧祷（队长）</span>
                   <span className="text-sm text-slate-500">下午2:20</span>
                 </div>
                 <div className="w-fit rounded-lg border border-slate-200 px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
@@ -450,7 +486,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
-                  <span className="text-base font-medium text-slate-900">一墨乾行</span>
+                  <span className="text-base font-medium text-slate-900">一墨乾行（队长）</span>
                   <span className="text-sm text-slate-500">上午9:40</span>
                 </div>
                 <div className="w-fit rounded-lg border border-slate-200 px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
@@ -470,7 +506,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
-                  <span className="text-base font-medium text-slate-900">一墨乾行</span>
+                  <span className="text-base font-medium text-slate-900">一墨乾行（队长）</span>
                   <span className="text-sm text-slate-500">下午3:15</span>
                 </div>
                 <div className="w-fit rounded-lg border border-slate-200 px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
@@ -637,7 +673,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
               <div className="flex flex-col items-end">
                 <div className="mb-1 flex items-baseline gap-2">
                   <span className="text-sm text-slate-500">上午11:15</span>
-                  <span className="text-base font-medium text-slate-900">古德奈特</span>
+                  <span className="text-base font-medium text-slate-900">古德奈特（队长）</span>
                 </div>
                 <div className="w-fit max-w-[70%] rounded-lg px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
                   太好了！一墨乾行，你能帮忙实现用户数据存储的功能吗？我们需要保存用户的药物清单和紧急联系人。
@@ -668,23 +704,28 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
         )}
 
         {/* 用户发送的消息 */}
-        {userMessages.map((message) => (
-          <div key={message.id} className="flex justify-end gap-3">
-            <div className="flex flex-col items-end">
-              <div className="mb-1 flex items-baseline gap-2">
-                <span className="text-sm text-slate-500">{message.time}</span>
-                <span className="text-base font-medium text-slate-900">{message.sender}</span>
+        {userMessages.map((message) => {
+          const isLeader = message.sender === projectInfo.leader
+          return (
+            <div key={message.id} className="flex justify-end gap-3">
+              <div className="flex flex-col items-end">
+                <div className="mb-1 flex items-baseline gap-2">
+                  <span className="text-sm text-slate-500">{message.time}</span>
+                  <span className="text-base font-medium text-slate-900">
+                    {message.sender}{isLeader ? "（队长）" : ""}
+                  </span>
+                </div>
+                <div className="w-fit max-w-[70%] rounded-lg px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
+                  {message.content}
+                </div>
               </div>
-              <div className="w-fit max-w-[70%] rounded-lg px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
-                {message.content}
-              </div>
+              <Avatar className="h-10 w-10 flex-shrink-0">
+                <AvatarImage src={message.avatar} />
+                <AvatarFallback className="bg-emerald-600 text-white">{message.initials}</AvatarFallback>
+              </Avatar>
             </div>
-            <Avatar className="h-10 w-10 flex-shrink-0">
-              <AvatarImage src={message.avatar} />
-              <AvatarFallback className="bg-emerald-600 text-white">{message.initials}</AvatarFallback>
-            </Avatar>
-          </div>
-        ))}
+          )
+        })}
 
         <div ref={messagesEndRef} />
       </div>
@@ -716,6 +757,265 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
           </div>
         </div>
       </div>
+
+      {/* 邀请新成员弹窗 */}
+      <Dialog open={showInviteModal} onOpenChange={setShowInviteModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogTitle>邀请新成员</DialogTitle>
+          <DialogDescription>选择邀请方式，扩展您的项目团队</DialogDescription>
+          <div className="space-y-4 mt-4">
+            {/* 邀请方式选择 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">邀请方式</label>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  onClick={() => setInviteType("community")}
+                  className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
+                    inviteType === "community"
+                      ? "bg-[#e0e6f7]"
+                      : "border-gray-200 hover:border-gray-300"
+                  }`}
+                  style={inviteType === "community" ? { borderColor: '#8fa3d9' } : {}}
+                >
+                  <Users2 className={`h-6 w-6 ${inviteType === "community" ? "text-[#5b7abf]" : "text-gray-400"}`} />
+                  <span className={`text-sm font-medium ${inviteType === "community" ? "text-[#5b7abf]" : "text-gray-700"}`}>
+                    社区招募
+                  </span>
+                  <span className="text-xs text-gray-500 text-center">发布到社区招募中心</span>
+                </button>
+                <button
+                  onClick={() => setInviteType("friend")}
+                  className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
+                    inviteType === "friend"
+                      ? "bg-[#e0e6f7]"
+                      : "border-gray-200 hover:border-gray-300"
+                  }`}
+                  style={inviteType === "friend" ? { borderColor: '#8fa3d9' } : {}}
+                >
+                  <UserPlus className={`h-6 w-6 ${inviteType === "friend" ? "text-[#5b7abf]" : "text-gray-400"}`} />
+                  <span className={`text-sm font-medium ${inviteType === "friend" ? "text-[#5b7abf]" : "text-gray-700"}`}>
+                    好友邀请
+                  </span>
+                  <span className="text-xs text-gray-500 text-center">通过邮件或链接邀请</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 社区招募选项 */}
+            {inviteType === "community" && (
+              <div className="space-y-3 rounded-lg border border-gray-200 p-4" style={{ backgroundColor: '#e0e6f7' }}>
+                <div>
+                  <label className="text-sm font-medium text-gray-700">招募需求</label>
+                  <input
+                    type="text"
+                    placeholder="例如：前端开发工程师"
+                    className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 bg-white"
+                    style={{ '--tw-ring-color': '#8fa3d9' } as any}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-gray-700">项目描述</label>
+                  <textarea
+                    placeholder="简要描述项目需求和工作内容..."
+                    rows={3}
+                    className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 resize-none bg-white"
+                    style={{ '--tw-ring-color': '#8fa3d9' } as any}
+                  />
+                </div>
+                <Button className="w-full text-white" style={{ backgroundColor: '#5b7abf' }}>
+                  发布到招募中心
+                </Button>
+              </div>
+            )}
+
+            {/* 好友邀请选项 */}
+            {inviteType === "friend" && (
+              <div className="space-y-3 rounded-lg border border-gray-200 p-4" style={{ backgroundColor: '#e0e6f7' }}>
+                <div>
+                  <label className="text-sm font-medium text-gray-700">邀请链接</label>
+                  <div className="mt-1 flex gap-2">
+                    <input
+                      type="text"
+                      value="https://workyeah.com/invite/p1-abc123"
+                      readOnly
+                      className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm bg-white"
+                    />
+                    <Button variant="outline" size="sm" className="gap-2">
+                      <Copy className="h-4 w-4" />
+                      复制
+                    </Button>
+                  </div>
+                  <p className="mt-1 text-xs text-gray-500">链接有效期：7天</p>
+                </div>
+                <div className="border-t border-gray-200 pt-3">
+                  <label className="text-sm font-medium text-gray-700">通过邮件邀请</label>
+                  <div className="mt-1 flex gap-2">
+                    <input
+                      type="email"
+                      placeholder="输入邮箱地址"
+                      className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 bg-white"
+                      style={{ '--tw-ring-color': '#8fa3d9' } as any}
+                    />
+                    <Button style={{ backgroundColor: '#5b7abf' }} className="gap-2 text-white">
+                      <Mail className="h-4 w-4" />
+                      发送
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* 项目分享弹窗 */}
+      <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogTitle>项目分享</DialogTitle>
+          <DialogDescription>分享您的项目给其他用户查看</DialogDescription>
+          <div className="space-y-4 mt-4">
+            {/* 分享方式 */}
+            <div className="grid grid-cols-3 gap-3">
+              <button className="flex flex-col items-center gap-2 rounded-lg border border-gray-200 p-4 hover:bg-gray-50 transition-colors">
+                <Link className="h-6 w-6 text-blue-500" />
+                <span className="text-xs font-medium text-gray-700">复制链接</span>
+              </button>
+              <button className="flex flex-col items-center gap-2 rounded-lg border border-gray-200 p-4 hover:bg-gray-50 transition-colors">
+                <QrCode className="h-6 w-6 text-green-500" />
+                <span className="text-xs font-medium text-gray-700">二维码</span>
+              </button>
+              <button className="flex flex-col items-center gap-2 rounded-lg border border-gray-200 p-4 hover:bg-gray-50 transition-colors">
+                <Mail className="h-6 w-6 text-purple-500" />
+                <span className="text-xs font-medium text-gray-700">邮件分享</span>
+              </button>
+            </div>
+
+            {/* 分享链接 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">分享链接</label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value="https://workyeah.com/projects/p1-智慧养老"
+                  readOnly
+                  className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm bg-gray-50"
+                />
+                <Button variant="outline" size="sm" className="gap-2">
+                  <Copy className="h-4 w-4" />
+                  复制
+                </Button>
+              </div>
+            </div>
+
+            {/* 权限设置 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">访问权限</label>
+              <select className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option>仅查看 - 访问者只能查看项目信息</option>
+                <option>可评论 - 访问者可以查看和评论</option>
+                <option>需要审批 - 访问者需要申请加入</option>
+              </select>
+            </div>
+
+            {/* 分享到社区 */}
+            <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
+              <div className="flex items-start gap-3">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 flex-shrink-0">
+                  <Share2 className="h-4 w-4 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-sm font-medium text-blue-900">分享到项目展示</h4>
+                  <p className="text-xs text-blue-700 mt-1">将项目发布到社区项目展示，让更多人了解您的工作</p>
+                  <Button className="mt-3 w-full" style={{ backgroundColor: '#4895ff' }}>
+                    发布到社区
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* 设置AI翻译偏好弹窗 */}
+      <Dialog open={showTranslationModal} onOpenChange={setShowTranslationModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogTitle>设置 AI 翻译偏好</DialogTitle>
+          <DialogDescription>配置团队沟通的AI翻译选项，提升跨语言协作效率</DialogDescription>
+          <div className="space-y-4 mt-4">
+            {/* 启用翻译 */}
+            <div className="flex items-center justify-between rounded-lg border border-gray-200 p-4">
+              <div>
+                <h4 className="text-sm font-medium text-gray-900">启用自动翻译</h4>
+                <p className="text-xs text-gray-500 mt-1">自动检测并翻译不同语言的消息</p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" className="sr-only peer" defaultChecked />
+                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+              </label>
+            </div>
+
+            {/* 目标语言 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">我的偏好语言</label>
+              <select className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="zh-CN">简体中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+              </select>
+              <p className="text-xs text-gray-500">AI 会将其他语言的消息翻译成您选择的语言</p>
+            </div>
+
+            {/* 翻译质量 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">翻译质量</label>
+              <div className="grid grid-cols-3 gap-2">
+                <button className="rounded-md border-2 border-blue-500 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700">
+                  快速
+                </button>
+                <button className="rounded-md border border-gray-300 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50">
+                  平衡
+                </button>
+                <button className="rounded-md border border-gray-300 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50">
+                  精准
+                </button>
+              </div>
+            </div>
+
+            {/* 专业术语库 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">专业术语处理</label>
+              <div className="rounded-lg border border-gray-200 p-3 space-y-2">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" className="rounded border-gray-300" defaultChecked />
+                  <span className="text-sm text-gray-700">保留技术术语原文</span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" className="rounded border-gray-300" defaultChecked />
+                  <span className="text-sm text-gray-700">使用项目专业词库</span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" className="rounded border-gray-300" />
+                  <span className="text-sm text-gray-700">显示原文对照</span>
+                </label>
+              </div>
+            </div>
+
+            {/* 保存按钮 */}
+            <div className="flex gap-2 pt-2">
+              <Button variant="outline" className="flex-1" onClick={() => setShowTranslationModal(false)}>
+                取消
+              </Button>
+              <Button className="flex-1" style={{ backgroundColor: '#4895ff' }} onClick={() => setShowTranslationModal(false)}>
+                保存设置
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

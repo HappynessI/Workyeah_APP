@@ -109,7 +109,9 @@ export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
       <div className="grid grid-cols-2 gap-4 mb-6">
         <Card className="border border-slate-200">
           <CardContent className="p-4 flex items-center gap-3">
-            <User className="h-5 w-5 text-slate-500" />
+            <div className="w-10 h-10 rounded-full overflow-hidden bg-white shadow-sm border-2 border-emerald-200 flex-shrink-0">
+              <img src="/gdnt.jpg" alt="古德奈特" className="w-full h-full object-cover" />
+            </div>
             <div>
               <p className="text-sm text-slate-500">负责人</p>
               <p className="text-base font-medium text-slate-900">{details.assignee}</p>
@@ -190,7 +192,7 @@ export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
                   return <File className="h-5 w-5 text-slate-600" />
                 }
                 return (
-                  <div key={idx} className="flex items-center gap-3 p-2 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
+                <div key={idx} className="flex items-center gap-3 p-2 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
                     {getFileIcon()}
                     <span className="text-base text-slate-700">{file}</span>
                   </div>
@@ -217,7 +219,7 @@ export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
                   <Avatar className="h-8 w-8">
                     {comment.avatar && <AvatarImage src={comment.avatar} />}
                     <AvatarFallback className="text-white text-sm font-medium" style={{ backgroundColor: '#4895ff' }}>
-                      {comment.user.slice(0, 1)}
+                    {comment.user.slice(0, 1)}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1">

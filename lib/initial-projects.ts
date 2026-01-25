@@ -6,6 +6,7 @@ export const INITIAL_PROJECTS: Project[] = [
     name: "智慧养老App",
     type: "IT开发",
     lastModified: "12/26 14:30",
+    leader: "古德奈特",
     workflow: {
       nodes: [
         {
@@ -73,13 +74,14 @@ export const INITIAL_PROJECTS: Project[] = [
     name: "近代史汇报",
     type: "人文报告",
     lastModified: "12/25 10:15",
+    leader: "萧祷",
     workflow: {
       nodes: [
         {
           id: "topic",
           type: "member",
           label: "选题：洋务运动成败分析",
-          assignee: "古德奈特（队长）",
+          assignee: "古德奈特",
           status: "已完成",
           deadline: "2024-01-10",
           x: 50,
@@ -89,7 +91,7 @@ export const INITIAL_PROJECTS: Project[] = [
           id: "materials",
           type: "member",
           label: "史料搜集",
-          assignee: "古德奈特（队长）",
+          assignee: "古德奈特",
           status: "进行中",
           deadline: "2024-01-20",
           x: 350,
@@ -99,7 +101,7 @@ export const INITIAL_PROJECTS: Project[] = [
           id: "archive",
           type: "member",
           label: "原始档案筛选",
-          assignee: "萧祷",
+          assignee: "萧祷（队长）",
           status: "待办",
           deadline: "2024-01-25",
           x: 650,
@@ -127,7 +129,7 @@ export const INITIAL_PROJECTS: Project[] = [
           id: "writing",
           type: "member",
           label: "报告撰写 & 格式统一",
-          assignee: "古德奈特（队长）",
+          assignee: "古德奈特",
           status: "待办",
           deadline: "2024-02-05",
           x: 950,
@@ -158,13 +160,14 @@ export const INITIAL_PROJECTS: Project[] = [
     name: "营销分析",
     type: "商业分析",
     lastModified: "12/24 16:45",
+    leader: "一墨乾行",
     workflow: {
       nodes: [
         {
           id: "kickoff",
           type: "member",
           label: "项目启动：竞品分析",
-          assignee: "古德奈特（队长）",
+          assignee: "古德奈特",
           status: "已完成",
           deadline: "2024-01-08",
           x: 50,
@@ -192,7 +195,7 @@ export const INITIAL_PROJECTS: Project[] = [
           id: "visualization",
           type: "member",
           label: "可视化图表生成",
-          assignee: "一墨乾行",
+          assignee: "一墨乾行（队长）",
           status: "待办",
           deadline: "2024-01-22",
           x: 650,
@@ -202,7 +205,7 @@ export const INITIAL_PROJECTS: Project[] = [
           id: "bp",
           type: "member",
           label: "商业计划书 (BP) 撰写",
-          assignee: "古德奈特（队长）",
+          assignee: "古德奈特",
           status: "待办",
           deadline: "2024-02-01",
           x: 950,

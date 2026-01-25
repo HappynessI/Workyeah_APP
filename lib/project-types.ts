@@ -30,4 +30,5 @@ export interface Project {
   type: "IT开发" | "人文报告" | "商业分析"
   lastModified: string
   workflow: WorkflowData
+  leader: "古德奈特" | "萧祷" | "一墨乾行"
 }

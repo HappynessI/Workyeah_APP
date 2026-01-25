@@ -97,7 +97,7 @@ export default function LoginPage() {
             />
           </div>
           <div className="text-white/60 text-sm text-center">
-            © 2026 WorkYeah. All rights reserved.
+          © 2026 WorkYeah. All rights reserved.
           </div>
         </div>
       </div>

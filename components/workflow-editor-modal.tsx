@@ -908,8 +908,8 @@ export function WorkflowEditorModal({
                                 {avatarInfo.avatar && <AvatarImage src={avatarInfo.avatar} />}
                                 <AvatarFallback className={`${avatarInfo.color} text-white`}>
                                   {avatarInfo.fallback}
-                                </AvatarFallback>
-                              </Avatar>
+                              </AvatarFallback>
+                            </Avatar>
                             )
                           })()}
                           <div className="flex-1">
@@ -926,7 +926,7 @@ export function WorkflowEditorModal({
                                 variant="secondary"
                                 className={`mt-2 ${
                                   node.status === "已完成"
-                                    ? "bg-blue-100 text-blue-700"
+                                      ? "bg-blue-100 text-blue-700"
                                     : node.status === "进行中"
                                       ? "bg-blue-50 text-blue-600"
                                       : "bg-slate-100 text-slate-700"

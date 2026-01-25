@@ -28,6 +28,9 @@ import {
   TrendingDown,
   AlertCircle,
   Target,
+  BarChart3,
+  CheckCircle,
+  User,
 } from "lucide-react"
 import { SmartAssetsPanel } from "@/components/smart-assets-panel"
 import type { WorkflowData } from "@/lib/project-types"
@@ -51,7 +54,7 @@ export function WorkPanel({
 }: WorkPanelProps) {
   const [expandedTasks, setExpandedTasks] = useState<string[]>(["task-1", "task-3"])
   const [isWorkflowModalOpen, setIsWorkflowModalOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState(scenario === "business" ? "dashboard" : "tasks")
+  const [activeTab, setActiveTab] = useState("tasks")
 
   const toggleTask = (taskId: string) => {
     setExpandedTasks((prev) => (prev.includes(taskId) ? prev.filter((id) => id !== taskId) : [...prev, taskId]))
@@ -85,13 +88,13 @@ export function WorkPanel({
                 <Eye className="h-11 w-11" />
                 <span className="text-xl">实时预览</span>
               </TabsTrigger>
-              {scenario === "business" && (
+              {scenario === "default" && (
                 <TabsTrigger
-                  value="dashboard"
+                  value="progress"
                   className="gap-2 rounded-lg px-4 py-1 text-slate-400 data-[state=active]:text-[#1356f0]"
                 >
-                  <Target className="h-11 w-11" />
-                  <span className="text-xl">SWOT 仪表板</span>
+                  <BarChart3 className="h-11 w-11" />
+                  <span className="text-xl">进度管理</span>
                 </TabsTrigger>
               )}
             </TabsList>
@@ -411,15 +414,15 @@ export function WorkPanel({
                         </div>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button
-                              size="sm"
+                        <Button
+                          size="sm"
                               className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
                               variant="ghost"
-                            >
+                        >
                               <Download className="h-5 w-5" />
                               导出
                               <ChevronDown className="h-4 w-4" />
-                            </Button>
+                        </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem>
@@ -548,9 +551,9 @@ export function WorkPanel({
                 </TabsContent>
               )}
 
-              {/* Business SWOT Dashboard - 转换SWOT仪表板为中文 */}
+              {/* Business Preview - SWOT Analysis */}
               {scenario === "business" && (
-                <TabsContent value="dashboard" className="flex-1 m-0 overflow-y-auto">
+                <TabsContent value="preview" className="flex-1 m-0 overflow-y-auto">
                   <div className="flex flex-col">
                     <div className="border-b border-slate-200 px-6 py-3 bg-white sticky top-0 z-10">
                       <div className="flex items-center justify-between">
@@ -563,15 +566,15 @@ export function WorkPanel({
                         </div>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button
-                              size="sm"
+                        <Button
+                          size="sm"
                               className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
                               variant="ghost"
-                            >
+                        >
                               <Download className="h-5 w-5" />
                               导出
                               <ChevronDown className="h-4 w-4" />
-                            </Button>
+                        </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem>
@@ -829,15 +832,15 @@ export function WorkPanel({
                         </div>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button
-                              size="sm"
-                              className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
-                              variant="ghost"
-                            >
+                        <Button
+                          size="sm"
+                          className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
+                          variant="ghost"
+                        >
                               <Download className="h-5 w-5" />
                               导出
                               <ChevronDown className="h-4 w-4" />
-                            </Button>
+                        </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem>
@@ -990,6 +993,268 @@ export function WorkPanel({
                           <p className="text-xs text-slate-500 italic">
                             本文档是自动生成的，并实时从团队贡献中更新。最后渲染：{new Date().toLocaleString()}
                           </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+              )}
+
+              {/* Progress Management Tab - 进度管理 (仅智慧养老APP) */}
+              {scenario === "default" && (
+                <TabsContent value="progress" className="flex-1 m-0 overflow-y-auto">
+                  <div className="flex flex-col h-full">
+                    {/* Header */}
+                    <div className="border-b border-slate-200 px-6 py-4 bg-white sticky top-0 z-10">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h3 className="text-xl font-semibold text-slate-900">产出饱和度分析</h3>
+                          <p className="text-sm text-slate-500 mt-1">实时监测团队成员工作负荷与压力状态</p>
+                        </div>
+                        <Badge variant="outline" className="border-slate-400 text-black text-sm">
+                          <div className="mr-1 h-2 w-2 rounded-full bg-emerald-500"></div>
+                          团队状态良好
+                        </Badge>
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex-1 bg-slate-50 p-6">
+                      <div className="mx-auto max-w-5xl space-y-6">
+                        {/* Team Members Progress */}
+                        <div className="space-y-4">
+                          {/* 古德奈特 - 队长 */}
+                          <div className="rounded-lg border border-slate-200 bg-white p-6 hover:shadow-md transition-shadow">
+                            <div className="flex items-start gap-4">
+                              <Avatar className="h-16 w-16 ring-4 ring-emerald-100">
+                                <AvatarImage src="/gdnt.jpg" />
+                                <AvatarFallback className="bg-emerald-600 text-white text-lg">古</AvatarFallback>
+                              </Avatar>
+                              <div className="flex-1">
+                                <div className="flex items-center justify-between mb-3">
+                                  <div className="flex items-center gap-2">
+                                    <h4 className="text-lg font-semibold text-slate-900">古德奈特</h4>
+                                    <Badge className="bg-emerald-600 text-white text-xs">队长</Badge>
+                                    <Badge variant="outline" className="text-xs">专家型</Badge>
+                                  </div>
+                                  <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2">
+                                      <div className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center overflow-hidden border-2 border-emerald-200">
+                                        <img src="/high.png" alt="压力较小" className="w-full h-full object-cover" />
+                                      </div>
+                                      <span className="text-sm font-medium text-emerald-600">压力较小</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                                {/* 任务进度 */}
+                                <div className="space-y-3">
+                                  <div className="flex items-center justify-between text-sm">
+                                    <span className="text-slate-600">总体进度</span>
+                                    <span className="font-semibold text-slate-900">75%</span>
+                                  </div>
+                                  <div className="h-2 w-full rounded-full bg-slate-100">
+                                    <div className="h-full rounded-full" style={{ width: "75%", backgroundColor: "#e0e6f7" }}></div>
+                                  </div>
+                                  
+                                  <div className="grid grid-cols-3 gap-3 mt-4">
+                                    <div className="rounded-md bg-emerald-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <CheckCircle className="h-4 w-4 text-emerald-600" />
+                                        <span className="text-xs font-medium text-emerald-900">已完成</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-emerald-700">12</p>
+                                    </div>
+                                    <div className="rounded-md bg-blue-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <Clock className="h-4 w-4 text-blue-600" />
+                                        <span className="text-xs font-medium text-blue-900">进行中</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-blue-700">4</p>
+                                    </div>
+                                    <div className="rounded-md bg-slate-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <Circle className="h-4 w-4 text-slate-600" />
+                                        <span className="text-xs font-medium text-slate-900">待处理</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-slate-700">3</p>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between pt-2 text-xs text-slate-500">
+                                    <span>工作负荷: 30%</span>
+                                    <span>预计完成: 3天后</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* 萧祷 */}
+                          <div className="rounded-lg border border-slate-200 bg-white p-6 hover:shadow-md transition-shadow">
+                            <div className="flex items-start gap-4">
+                              <Avatar className="h-16 w-16 ring-4 ring-blue-100">
+                                <AvatarImage src="/xd.jpg" />
+                                <AvatarFallback className="bg-blue-600 text-white text-lg">萧</AvatarFallback>
+                              </Avatar>
+                              <div className="flex-1">
+                                <div className="flex items-center justify-between mb-3">
+                                  <div className="flex items-center gap-2">
+                                    <h4 className="text-lg font-semibold text-slate-900">萧祷</h4>
+                                    <Badge variant="outline" className="text-xs">新手型</Badge>
+                                  </div>
+                                  <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2">
+                                      <div className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center overflow-hidden border-2 border-amber-200">
+                                        <img src="/mid.png" alt="压力适中" className="w-full h-full object-cover" />
+                                      </div>
+                                      <span className="text-sm font-medium text-amber-600">压力适中</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                                {/* 任务进度 */}
+                                <div className="space-y-3">
+                                  <div className="flex items-center justify-between text-sm">
+                                    <span className="text-slate-600">总体进度</span>
+                                    <span className="font-semibold text-slate-900">45%</span>
+                                  </div>
+                                  <div className="h-2 w-full rounded-full bg-slate-100">
+                                    <div className="h-full rounded-full" style={{ width: "45%", backgroundColor: "#e0e6f7" }}></div>
+                                  </div>
+                                  
+                                  <div className="grid grid-cols-3 gap-3 mt-4">
+                                    <div className="rounded-md bg-emerald-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <CheckCircle className="h-4 w-4 text-emerald-600" />
+                                        <span className="text-xs font-medium text-emerald-900">已完成</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-emerald-700">6</p>
+                                    </div>
+                                    <div className="rounded-md bg-blue-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <Clock className="h-4 w-4 text-blue-600" />
+                                        <span className="text-xs font-medium text-blue-900">进行中</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-blue-700">5</p>
+                                    </div>
+                                    <div className="rounded-md bg-slate-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <Circle className="h-4 w-4 text-slate-600" />
+                                        <span className="text-xs font-medium text-slate-900">待处理</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-slate-700">7</p>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between pt-2 text-xs text-slate-500">
+                                    <span>工作负荷: 35%</span>
+                                    <span>预计完成: 5天后</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* 一墨乾行 */}
+                          <div className="rounded-lg border-2 border-red-200 bg-white p-6 hover:shadow-md transition-shadow">
+                            <div className="flex items-start gap-4">
+                              <Avatar className="h-16 w-16 ring-4 ring-red-100">
+                                <AvatarImage src="/ymqx.jpg" />
+                                <AvatarFallback className="bg-purple-600 text-white text-lg">一</AvatarFallback>
+                              </Avatar>
+                              <div className="flex-1">
+                                <div className="flex items-center justify-between mb-3">
+                                  <div className="flex items-center gap-2">
+                                    <h4 className="text-lg font-semibold text-slate-900">一墨乾行</h4>
+                                    <Badge variant="outline" className="text-xs">视觉型</Badge>
+                                    <Badge className="bg-red-500 text-white text-xs">需要关注</Badge>
+                                  </div>
+                                  <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2">
+                                      <div className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center overflow-hidden border-2 border-red-200">
+                                        <img src="/low.png" alt="压力较大" className="w-full h-full object-cover" />
+                                      </div>
+                                      <span className="text-sm font-medium text-red-600">压力较大</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                                {/* 任务进度 */}
+                                <div className="space-y-3">
+                                  <div className="flex items-center justify-between text-sm">
+                                    <span className="text-slate-600">总体进度</span>
+                                    <span className="font-semibold text-slate-900">65%</span>
+                                  </div>
+                                  <div className="h-2 w-full rounded-full bg-slate-100">
+                                    <div className="h-full rounded-full" style={{ width: "65%", backgroundColor: "#e0e6f7" }}></div>
+                                  </div>
+                                  
+                                  <div className="grid grid-cols-3 gap-3 mt-4">
+                                    <div className="rounded-md bg-emerald-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <CheckCircle className="h-4 w-4 text-emerald-600" />
+                                        <span className="text-xs font-medium text-emerald-900">已完成</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-emerald-700">15</p>
+                                    </div>
+                                    <div className="rounded-md bg-blue-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <Clock className="h-4 w-4 text-blue-600" />
+                                        <span className="text-xs font-medium text-blue-900">进行中</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-blue-700">12</p>
+                                    </div>
+                                    <div className="rounded-md bg-slate-50 p-3">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <Circle className="h-4 w-4 text-slate-600" />
+                                        <span className="text-xs font-medium text-slate-900">待处理</span>
+                                      </div>
+                                      <p className="text-lg font-bold text-slate-700">10</p>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between pt-2 text-xs text-slate-500">
+                                    <span>工作负荷: 85%</span>
+                                    <span className="text-red-600 font-medium">建议减轻任务</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Summary Card */}
+                        <div className="rounded-lg border border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 p-6">
+                          <h4 className="text-lg font-semibold text-slate-900 mb-4">团队状态总结</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="text-center">
+                              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border-2 border-emerald-200 shadow-sm mb-2 overflow-hidden">
+                                <img src="/high.png" alt="状态良好" className="w-full h-full object-cover" />
+                              </div>
+                              <p className="text-2xl font-bold text-slate-900">1人</p>
+                              <p className="text-sm text-slate-600">状态良好</p>
+                            </div>
+                            <div className="text-center">
+                              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border-2 border-amber-200 shadow-sm mb-2 overflow-hidden">
+                                <img src="/mid.png" alt="压力适中" className="w-full h-full object-cover" />
+                              </div>
+                              <p className="text-2xl font-bold text-slate-900">1人</p>
+                              <p className="text-sm text-slate-600">压力适中</p>
+                            </div>
+                            <div className="text-center">
+                              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border-2 border-red-200 shadow-sm mb-2 overflow-hidden">
+                                <img src="/low.png" alt="需要关注" className="w-full h-full object-cover" />
+                              </div>
+                              <p className="text-2xl font-bold text-slate-900">1人</p>
+                              <p className="text-sm text-slate-600">需要关注</p>
+                            </div>
+                          </div>
+                          <div className="mt-4 pt-4 border-t border-blue-200">
+                            <p className="text-sm text-slate-700">
+                              <strong>建议：</strong>一墨乾行当前工作负荷较重，建议队长适当调整任务分配或提供额外支持。
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>

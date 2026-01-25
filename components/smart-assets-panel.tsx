@@ -80,7 +80,7 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
 
   const handleUpload = () => {
     // 直接添加一个虚假文件，不管用户是否选择了文件
-    setUploadSuccess(true)
+      setUploadSuccess(true)
     
     const newFile: Asset = {
       id: `file-${Date.now()}`,
@@ -99,11 +99,11 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
     // 自动展开古德奈特的文件夹
     setExpandedFolder("member1")
     
-    setTimeout(() => {
-      setIsUploadModalOpen(false)
-      setSelectedFiles([])
-      setUploadSuccess(false)
-    }, 1500)
+      setTimeout(() => {
+        setIsUploadModalOpen(false)
+        setSelectedFiles([])
+        setUploadSuccess(false)
+      }, 1500)
   }
 
   const handleDrop = (e: React.DragEvent) => {

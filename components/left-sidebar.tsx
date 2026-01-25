@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Home, Workflow, PlusCircle, FileText, UsersRound, UserPlus, Calendar, ChevronDown, ChevronRight, CheckSquare, X } from "lucide-react"
+import { Home, Workflow, PlusCircle, FileText, UsersRound, UserPlus, Calendar, ChevronDown, ChevronRight, CheckSquare, X, Globe, Briefcase, Users } from "lucide-react"
 import type { Project, ProjectId } from "@/lib/project-types"
 import { useRouter, usePathname } from "next/navigation"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -43,9 +43,13 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
   const isMarketplace = pathname === "/marketplace"
   const isCalendar = pathname === "/calendar"
   const isMyWorkflows = pathname === "/my-workflows"
+  const isProjectsShowcase = pathname === "/projects-showcase"
+  const isRecruitmentCenter = pathname === "/recruitment-center"
   const [showMenu, setShowMenu] = useState(false)
   const [isProjectsExpanded, setIsProjectsExpanded] = useState(true)
   const [isTasksExpanded, setIsTasksExpanded] = useState(true)
+  const [isCommunityExpanded, setIsCommunityExpanded] = useState(true)
+  const [isMyWorkflowsExpanded, setIsMyWorkflowsExpanded] = useState(true)
   const menuRef = useRef<HTMLDivElement>(null)
   
   // 任务列表状态
@@ -247,7 +251,7 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
           {isProjectsExpanded && (
             <div className="space-y-1">
               {projects.map((project) => {
-                const isActive = project.id === activeProjectId && !isMarketplace && !isCalendar && !isMyWorkflows
+                const isActive = project.id === activeProjectId && !isMarketplace && !isCalendar && !isMyWorkflows && !isProjectsShowcase && !isRecruitmentCenter
                 const messageCount = projectMessageCounts[project.id] || 0
 
                 return (
@@ -255,7 +259,7 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                     key={project.id}
                     onClick={() => {
                       setActiveProjectId(project.id)
-                      if (isMarketplace || isCalendar || isMyWorkflows) {
+                      if (isMarketplace || isCalendar || isMyWorkflows || isProjectsShowcase || isRecruitmentCenter) {
                         router.push("/workspace")
                       }
                     }}
@@ -347,77 +351,144 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
           )}
         </div>
 
-        {/* My Workflows */}
+        {/* My Workflows - Collapsible */}
         <div className="mb-4">
-          <div className="mb-2 flex items-center gap-2 px-2 text-base font-medium text-slate-700">
+          <button
+            onClick={() => setIsMyWorkflowsExpanded(!isMyWorkflowsExpanded)}
+            className="mb-2 flex w-full items-center gap-2 px-2 text-base font-medium text-slate-700 hover:text-slate-900 transition-colors"
+          >
+            {isMyWorkflowsExpanded ? (
+              <ChevronDown className="h-4 w-4" />
+            ) : (
+              <ChevronRight className="h-4 w-4" />
+            )}
             <Workflow className="h-5 w-5" />
             <span>我的工作流</span>
-          </div>
-          <div className="space-y-1">
-            {savedWorkflows.length > 0 ? (
-              savedWorkflows.map((workflow, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => {
-                    setActiveProjectId(null as any)
-                    setActiveTaskId?.(null)
-                    router.push(`/my-workflows?id=${idx}`)
-                  }}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
-                    isMyWorkflows ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
-                  }`}
-                >
-                  <div
-                    className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
-                    style={{ backgroundColor: '#336df4' }}
+            <span className="ml-auto text-sm text-slate-500">{savedWorkflows.length}</span>
+          </button>
+          {isMyWorkflowsExpanded && (
+            <div className="space-y-1">
+              {savedWorkflows.length > 0 ? (
+                savedWorkflows.map((workflow, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => {
+                      setActiveProjectId(null as any)
+                      setActiveTaskId?.(null)
+                      router.push(`/my-workflows?id=${idx}`)
+                    }}
+                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
+                      isMyWorkflows ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
+                    }`}
                   >
-                    {workflow.slice(0, 1)}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className={`text-base font-medium truncate ${isMyWorkflows ? "text-black" : "text-gray-500"}`}>
-                      {workflow}
-                    </p>
-                  </div>
-                </button>
-              ))
-            ) : (
-              <div className="px-3 py-2 text-sm text-slate-400">
-                暂无保存的工作流
-              </div>
-            )}
-          </div>
+                    <div
+                      className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
+                      style={{ backgroundColor: '#336df4' }}
+                    >
+                      {workflow.slice(0, 1)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className={`text-base font-medium truncate ${isMyWorkflows ? "text-black" : "text-gray-500"}`}>
+                        {workflow}
+                      </p>
+                    </div>
+                  </button>
+                ))
+              ) : (
+                <div className="px-3 py-2 text-sm text-slate-400">
+                  暂无保存的工作流
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Community & Workflows */}
         <div className="mb-4">
-          <div className="mb-2 flex items-center gap-2 px-2 text-base font-medium text-slate-700">
-            <Workflow className="h-5 w-5" />
-            <span>共享工作流</span>
-          </div>
-          <div className="space-y-1">
-            <button
-              onClick={() => {
-                setActiveProjectId(null as any)
-                setActiveTaskId?.(null)
-                router.push("/marketplace")
-              }}
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
-                isMarketplace ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
-              }`}
-            >
-              <div
-                className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
-                style={{ backgroundColor: '#336df4' }}
+          <button
+            onClick={() => setIsCommunityExpanded(!isCommunityExpanded)}
+            className="mb-2 flex w-full items-center gap-2 px-2 text-base font-medium text-slate-700 hover:text-slate-900 transition-colors"
+          >
+            {isCommunityExpanded ? (
+              <ChevronDown className="h-4 w-4" />
+            ) : (
+              <ChevronRight className="h-4 w-4" />
+            )}
+            <Globe className="h-5 w-5" />
+            <span>浏览社区内容</span>
+          </button>
+          {isCommunityExpanded && (
+            <div className="space-y-1">
+              <button
+                onClick={() => {
+                  setActiveProjectId(null as any)
+                  setActiveTaskId?.(null)
+                  router.push("/marketplace")
+                }}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
+                  isMarketplace ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
+                }`}
               >
-                浏
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className={`text-base font-medium truncate ${isMarketplace ? "text-black" : "text-gray-500"}`}>
-                  浏览模板
-                </p>
-              </div>
-            </button>
-          </div>
+                <div
+                  className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
+                  style={{ backgroundColor: '#336df4' }}
+                >
+                  浏
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className={`text-base font-medium truncate ${isMarketplace ? "text-black" : "text-gray-500"}`}>
+                    浏览模板
+                  </p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveProjectId(null as any)
+                  setActiveTaskId?.(null)
+                  router.push("/projects-showcase")
+                }}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
+                  pathname === "/projects-showcase" ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
+                }`}
+              >
+                <div
+                  className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
+                  style={{ backgroundColor: '#336df4' }}
+                >
+                  项
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className={`text-base font-medium truncate ${pathname === "/projects-showcase" ? "text-black" : "text-gray-500"}`}>
+                    项目展示
+                  </p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveProjectId(null as any)
+                  setActiveTaskId?.(null)
+                  router.push("/recruitment-center")
+                }}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
+                  pathname === "/recruitment-center" ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
+                }`}
+              >
+                <div
+                  className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
+                  style={{ backgroundColor: '#336df4' }}
+                >
+                  招
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className={`text-base font-medium truncate ${pathname === "/recruitment-center" ? "text-black" : "text-gray-500"}`}>
+                    招募中心
+                  </p>
+                </div>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Calendar */}
@@ -467,7 +538,6 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
           </button>
           <div className="flex-1 text-left min-w-0">
             <p className="text-base font-medium text-slate-700 truncate">古德奈特</p>
-            <p className="text-sm text-slate-500">队长</p>
           </div>
           <div className="relative" ref={menuRef}>
             <button 

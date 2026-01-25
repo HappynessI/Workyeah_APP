@@ -99,8 +99,8 @@ export function XiaoYeTaskBreakdown({ taskId }: XiaoYeTaskBreakdownProps) {
     <div className="flex flex-col h-full p-6 overflow-y-auto">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#e4edfc' }}>
-          <Sparkles className="h-5 w-5" style={{ color: '#4895ff' }} />
+        <div className="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden bg-white shadow-sm border-2" style={{ borderColor: '#4895ff' }}>
+          <img src="/littleyeah.png" alt="小耶" className="w-full h-full object-cover" />
         </div>
         <div>
           <h2 className="text-xl font-bold text-slate-900">小耶任务拆解</h2>
@@ -161,7 +161,9 @@ export function XiaoYeTaskBreakdown({ taskId }: XiaoYeTaskBreakdownProps) {
       <Card className="border border-slate-200">
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <Zap className="h-5 w-5 text-amber-500" />
+            <div className="w-6 h-6 rounded-full flex items-center justify-center overflow-hidden bg-white shadow-sm border-2" style={{ borderColor: '#4895ff' }}>
+              <img src="/littleyeah.png" alt="小耶" className="w-full h-full object-cover" />
+            </div>
             <h3 className="text-lg font-semibold text-slate-900">小耶建议</h3>
           </div>
         </CardHeader>

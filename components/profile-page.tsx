@@ -1,20 +1,27 @@
 "use client"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardHeader, CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
-import { Building2, MapPin, LinkIcon, Edit3, Star, Sparkles, User, GitFork, Code, FolderKanban, CheckSquare, Users, Check, TrendingUp, BarChart3, Trophy } from "lucide-react"
-import { useState } from "react"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Building2, MapPin, LinkIcon, Edit3, Star, Sparkles, User, GitFork, Code, FolderKanban, CheckSquare, Users, Check, TrendingUp, BarChart3, Trophy, RefreshCw, X } from "lucide-react"
+import { useState, useEffect } from "react"
 
 // Line Chart Component for New Projects over time
 function NewProjectsLineChart() {
   const [hoveredPoint, setHoveredPoint] = useState<{ x: number; y: number; month: string; value: number } | null>(null)
   const [timeFilter, setTimeFilter] = useState("year")
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
   
   const data = [
     { month: "1月", value: 8 },
@@ -52,6 +59,14 @@ function NewProjectsLineChart() {
     { value: "month", label: "按月" },
     { value: "year", label: "按年" },
   ]
+
+  if (!mounted) {
+    return (
+      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet">
+        <rect width={width} height={height} fill="transparent" />
+      </svg>
+    )
+  }
 
   return (
     <div className="w-full relative">
@@ -167,6 +182,11 @@ function NewProjectsLineChart() {
 function CompletedProjectsBarChart() {
   const [hoveredBar, setHoveredBar] = useState<{ x: number; y: number; month: string; value: number; barWidth: number } | null>(null)
   const [timeFilter, setTimeFilter] = useState("year")
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
   
   const data = [
     { month: "1月", value: 6 },
@@ -197,6 +217,14 @@ function CompletedProjectsBarChart() {
     { value: "month", label: "按月" },
     { value: "year", label: "按年" },
   ]
+
+  if (!mounted) {
+    return (
+      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet">
+        <rect width={width} height={height} fill="transparent" />
+      </svg>
+    )
+  }
 
   return (
     <div className="w-full relative">
@@ -351,9 +379,10 @@ const subscriptionPlans = [
 
 interface RadarChartProps {
   data: { label: string; value: number; max: number }[]
+  onClick?: () => void
 }
 
-function RadarChart({ data }: RadarChartProps) {
+function RadarChart({ data, onClick }: RadarChartProps) {
   const size = 320
   const center = size / 2
   const maxRadius = center - 60
@@ -383,7 +412,11 @@ function RadarChart({ data }: RadarChartProps) {
   }
 
   return (
-    <div className="relative flex justify-center items-center">
+    <div 
+      className="relative flex justify-center items-center cursor-pointer group transition-all hover:scale-105" 
+      onClick={onClick}
+      title="点击重新评估能力"
+    >
       <svg width={size} height={size} className="overflow-visible">
         <defs>
           <linearGradient id="radarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -469,7 +502,12 @@ function RadarChart({ data }: RadarChartProps) {
 function ContributionGraph() {
   const weeks = 52
   const daysPerWeek = 7
-  const contributions = Array.from({ length: weeks * daysPerWeek }, () => Math.floor(Math.random() * 5))
+  const [contributions, setContributions] = useState<number[]>([])
+
+  // 只在客户端生成随机数，避免 SSR/CSR 不匹配
+  useEffect(() => {
+    setContributions(Array.from({ length: weeks * daysPerWeek }, () => Math.floor(Math.random() * 5)))
+  }, [])
 
   const getColor = (level: number) => {
     if (level === 0) return "#ebedf0"
@@ -477,6 +515,26 @@ function ContributionGraph() {
     if (level === 2) return "#4895ff"
     if (level === 3) return "#336df4"
     return "#1356f0"
+  }
+
+  // 如果还没生成数据，显示占位符
+  if (contributions.length === 0) {
+    return (
+      <div className="overflow-x-auto">
+        <div className="inline-flex gap-[4px]">
+          {Array.from({ length: weeks }).map((_, weekIndex) => (
+            <div key={weekIndex} className="flex flex-col gap-[4px]">
+              {Array.from({ length: daysPerWeek }).map((_, dayIndex) => (
+                <div
+                  key={dayIndex}
+                  className="w-[14px] h-[14px] rounded-sm bg-slate-100"
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -551,6 +609,60 @@ const repositories = [
   },
 ]
 
+// 问卷问题配置
+const assessmentQuestions = [
+  {
+    id: 1,
+    category: "代码能力",
+    question: "我能够独立完成复杂的编程任务，并且代码质量高、可维护性强",
+  },
+  {
+    id: 2,
+    category: "代码能力",
+    question: "我熟悉多种编程语言和框架，能够快速学习新技术",
+  },
+  {
+    id: 3,
+    category: "文档能力",
+    question: "我擅长撰写清晰的技术文档和用户手册",
+  },
+  {
+    id: 4,
+    category: "文档能力",
+    question: "我能够准确地理解和分析复杂的文档需求",
+  },
+  {
+    id: 5,
+    category: "逻辑思维",
+    question: "我能够快速分析问题并找到最优解决方案",
+  },
+  {
+    id: 6,
+    category: "逻辑思维",
+    question: "我善于抽象思考，能够设计出合理的系统架构",
+  },
+  {
+    id: 7,
+    category: "风险感知",
+    question: "我能够提前识别项目中的潜在风险和隐患",
+  },
+  {
+    id: 8,
+    category: "风险感知",
+    question: "我在决策时会充分考虑各种可能的负面影响",
+  },
+  {
+    id: 9,
+    category: "上下文理解",
+    question: "我能够快速理解项目背景和业务需求",
+  },
+  {
+    id: 10,
+    category: "上下文理解",
+    question: "我善于从多个角度理解问题，把握全局",
+  },
+]
+
 export function ProfilePage() {
   const [activeTab, setActiveTab] = useState("overview")
   const [temperature, setTemperature] = useState([0.7])
@@ -560,14 +672,139 @@ export function ProfilePage() {
   const [googleSearch, setGoogleSearch] = useState(true)
   const [codeExecution, setCodeExecution] = useState(false)
   const [functionCalling, setFunctionCalling] = useState(false)
-
-  const radarData = [
+  
+  // 雷达图数据和问卷相关状态
+  const [radarData, setRadarData] = useState([
     { label: "代码能力", value: 85, max: 100 },
     { label: "文档能力", value: 88, max: 100 },
     { label: "逻辑思维", value: 92, max: 100 },
     { label: "风险感知", value: 78, max: 100 },
     { label: "上下文理解", value: 90, max: 100 },
-  ]
+  ])
+  const [showAssessmentModal, setShowAssessmentModal] = useState(false)
+  const [assessmentAnswers, setAssessmentAnswers] = useState<Record<number, number>>({})
+  const [isAnalyzing, setIsAnalyzing] = useState(false)
+  
+  // 编辑资料相关状态
+  const [showEditModal, setShowEditModal] = useState(false)
+  const [profileData, setProfileData] = useState({
+    name: "古德奈特",
+    username: "wangyihan_dev",
+    aiPersona: "全栈架构师",
+    bio: "用AI构建智能系统 · 开源爱好者 · WorkYeah重度用户",
+    company: "清华大学",
+    location: "北京，中国",
+    website: "wangyihan.dev",
+    avatarUrl: "/gdnt.jpg"
+  })
+  const [editForm, setEditForm] = useState(profileData)
+
+  // 处理问卷答案变化
+  const handleAnswerChange = (questionId: number, value: number) => {
+    setAssessmentAnswers(prev => ({
+      ...prev,
+      [questionId]: value
+    }))
+  }
+
+  // 根据问卷答案计算雷达图数据
+  const calculateRadarData = () => {
+    const categories = ["代码能力", "文档能力", "逻辑思维", "风险感知", "上下文理解"]
+    const categoryScores: Record<string, number[]> = {}
+
+    // 收集每个类别的所有评分
+    assessmentQuestions.forEach(q => {
+      const score = assessmentAnswers[q.id]
+      if (score !== undefined) {
+        if (!categoryScores[q.category]) {
+          categoryScores[q.category] = []
+        }
+        categoryScores[q.category].push(score)
+      }
+    })
+
+    // 计算每个类别的平均分，并添加AI的微调（模拟AI分析）
+    const newRadarData = categories.map(category => {
+      const scores = categoryScores[category] || []
+      if (scores.length === 0) {
+        return { label: category, value: 0, max: 100 }
+      }
+
+      // 基础平均分（1-5分转换为0-100分）
+      const avgScore = scores.reduce((a, b) => a + b, 0) / scores.length
+      let value = Math.round((avgScore / 5) * 100)
+
+      // AI微调：根据答案模式进行智能调整
+      const variance = Math.max(...scores) - Math.min(...scores)
+      if (variance > 2) {
+        // 如果同一类别答案差异大，说明不够稳定，略微降低
+        value = Math.max(0, value - Math.floor(Math.random() * 5 + 3))
+      } else if (variance === 0 && avgScore >= 4) {
+        // 如果答案一致且高分，说明很有信心，略微提升
+        value = Math.min(100, value + Math.floor(Math.random() * 5 + 2))
+      }
+
+      return { label: category, value, max: 100 }
+    })
+
+    return newRadarData
+  }
+
+  // 提交问卷并更新雷达图
+  const handleSubmitAssessment = () => {
+    // 检查是否所有问题都已回答
+    const allAnswered = assessmentQuestions.every(q => assessmentAnswers[q.id] !== undefined)
+    
+    if (!allAnswered) {
+      alert("请完成所有问题的评分")
+      return
+    }
+
+    // 显示AI分析动画
+    setIsAnalyzing(true)
+
+    // 模拟AI分析延迟
+    setTimeout(() => {
+      const newRadarData = calculateRadarData()
+      setRadarData(newRadarData)
+      setIsAnalyzing(false)
+      setShowAssessmentModal(false)
+      
+      // 可以添加成功提示
+      setTimeout(() => {
+        alert("AI已根据您的回答重新评估您的能力模型！")
+      }, 300)
+    }, 2000)
+  }
+
+  // 重置问卷
+  const handleResetAssessment = () => {
+    setAssessmentAnswers({})
+  }
+
+  // 打开编辑资料弹窗
+  const handleEditProfile = () => {
+    setEditForm(profileData)
+    setShowEditModal(true)
+  }
+
+  // 保存资料
+  const handleSaveProfile = () => {
+    setProfileData(editForm)
+    setShowEditModal(false)
+    // 可选：保存到 localStorage
+    localStorage.setItem('userProfile', JSON.stringify(editForm))
+  }
+
+  // 从 localStorage 加载资料（可选）
+  useEffect(() => {
+    const savedProfile = localStorage.getItem('userProfile')
+    if (savedProfile) {
+      const parsed = JSON.parse(savedProfile)
+      setProfileData(parsed)
+      setEditForm(parsed)
+    }
+  }, [])
 
   return (
     <div className="min-h-screen bg-white">
@@ -578,7 +815,7 @@ export function ProfilePage() {
             {/* Avatar */}
             <div className="relative">
               <Avatar className="w-[260px] h-[260px] border-2" style={{ borderColor: '#4895ff' }}>
-                <AvatarImage src="/gdnt.jpg" className="object-cover" />
+                <AvatarImage src={profileData.avatarUrl} className="object-cover" />
                 <AvatarFallback className="bg-white">
                   <User className="w-32 h-32" style={{ color: '#4895ff' }} strokeWidth={1.5} />
                 </AvatarFallback>
@@ -587,11 +824,11 @@ export function ProfilePage() {
 
           {/* Name & Handle */}
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">古德奈特</h1>
-            <p className="text-xl text-slate-500">@wangyihan_dev</p>
+            <h1 className="text-3xl font-bold text-slate-900">{profileData.name}</h1>
+            <p className="text-xl text-slate-500">@{profileData.username}</p>
               <Badge className="mt-2 bg-purple-100 text-purple-700 border-purple-200 flex items-center gap-1 w-fit text-base">
                 <Sparkles className="w-4 h-4" />
-                AI 人设：全栈架构师
+                AI 人设：{profileData.aiPersona}
               </Badge>
             </div>
 
@@ -599,28 +836,29 @@ export function ProfilePage() {
             <Button
               variant="outline"
               className="w-full border-slate-300 text-slate-700 hover:bg-slate-50 bg-transparent text-base"
+              onClick={handleEditProfile}
             >
               <Edit3 className="w-5 h-5 mr-2" />
               编辑资料
             </Button>
 
             {/* Bio */}
-            <p className="text-base text-slate-600">用AI构建智能系统 · 开源爱好者 · WorkYeah重度用户</p>
+            <p className="text-base text-slate-600">{profileData.bio}</p>
 
             {/* Meta Info */}
             <div className="space-y-2 text-base text-slate-600">
               <div className="flex items-center gap-2">
                 <Building2 className="w-5 h-5" />
-                <span>清华大学</span>
+                <span>{profileData.company}</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5" />
-                <span>北京，中国</span>
+                <span>{profileData.location}</span>
               </div>
               <div className="flex items-center gap-2">
                 <LinkIcon className="w-5 h-5" />
-                <a href="#" className="text-blue-600 hover:underline">
-                  wangyihan.dev
+                <a href={`https://${profileData.website}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                  {profileData.website}
                 </a>
               </div>
             </div>
@@ -840,11 +1078,26 @@ export function ProfilePage() {
                 <div className="grid grid-cols-2 gap-6">
                   {/* Card A: AI Cognitive Model */}
                   <Card className="border border-slate-200">
-                    <CardHeader>
+                    <CardHeader className="flex flex-row items-center justify-between">
                       <h3 className="font-semibold text-lg text-slate-900">个人能力雷达图</h3>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowAssessmentModal(true)}
+                        className="text-[#4895ff] border-[#4895ff] hover:bg-blue-50"
+                      >
+                        <RefreshCw className="w-4 h-4 mr-1" />
+                        重新评估
+                      </Button>
                     </CardHeader>
                     <CardContent>
-                      <RadarChart data={radarData} />
+                      <RadarChart 
+                        data={radarData} 
+                        onClick={() => setShowAssessmentModal(true)}
+                      />
+                      <p className="text-center text-sm text-slate-400 mt-3">
+                        点击图表或按钮进行能力评估
+                      </p>
                     </CardContent>
                   </Card>
 
@@ -1029,6 +1282,269 @@ export function ProfilePage() {
           </div>
         </div>
       </div>
+
+      {/* 能力评估问卷弹窗 */}
+      <AnimatePresence>
+        {showAssessmentModal && (
+          <Dialog open={showAssessmentModal} onOpenChange={setShowAssessmentModal}>
+            <DialogContent 
+              className="!max-w-none w-[90vw] sm:w-[90vw] md:w-[90vw] lg:w-[90vw] xl:w-[90vw] max-h-[85vh] overflow-y-auto p-6"
+              style={{ maxWidth: '1600px' }}
+            >
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                  <Sparkles className="w-6 h-6" style={{ color: '#4895ff' }} />
+                  AI 能力评估问卷
+                </DialogTitle>
+                <p className="text-sm text-slate-500 mt-2">
+                  请根据您的实际情况，对以下每个陈述进行1-5分的评分（1=完全不符合，5=完全符合）
+                </p>
+              </DialogHeader>
+
+              {isAnalyzing ? (
+                <div className="py-20 flex flex-col items-center justify-center">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                  >
+                    <Sparkles className="w-16 h-16" style={{ color: '#4895ff' }} />
+                  </motion.div>
+                  <p className="text-xl font-bold text-slate-700 mt-6">AI 正在分析您的能力模型...</p>
+                  <p className="text-base text-slate-500 mt-2">基于您的回答进行智能评估</p>
+                  <div className="mt-4 flex gap-2">
+                    {[0, 1, 2].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-2.5 h-2.5 rounded-full bg-[#4895ff]"
+                        animate={{
+                          scale: [1, 1.5, 1],
+                          opacity: [0.3, 1, 0.3],
+                        }}
+                        transition={{
+                          duration: 1.5,
+                          repeat: Infinity,
+                          delay: i * 0.2,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4 py-3">
+                  {assessmentQuestions.map((q, idx) => (
+                    <motion.div
+                      key={q.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: idx * 0.05 }}
+                      className="space-y-3 p-4 rounded-lg border border-slate-200 hover:border-[#4895ff] transition-colors bg-white"
+                    >
+                      <div className="flex items-start gap-3">
+                        <Badge 
+                          className="mt-0.5 flex-shrink-0 px-3 py-1 text-xs font-medium" 
+                          style={{ backgroundColor: '#e4edfc', color: '#4895ff' }}
+                        >
+                          {q.category}
+                        </Badge>
+                        <p className="text-base text-slate-700 flex-1 leading-normal">
+                          <span className="font-semibold text-slate-900">{idx + 1}.</span> {q.question}
+                        </p>
+                      </div>
+                      
+                      <div className="flex items-center gap-4 pl-2">
+                        <span className="text-sm text-slate-500 w-24 flex-shrink-0">完全不符合</span>
+                        <div className="flex gap-4 flex-1 justify-center items-center">
+                          {[1, 2, 3, 4, 5].map((score) => (
+                            <button
+                              key={score}
+                              onClick={() => handleAnswerChange(q.id, score)}
+                              className={`w-12 h-12 rounded-full font-semibold text-lg transition-all ${
+                                assessmentAnswers[q.id] === score
+                                  ? 'bg-[#4895ff] text-white scale-110 shadow-lg ring-4 ring-blue-200'
+                                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:scale-105'
+                              }`}
+                            >
+                              {score}
+                            </button>
+                          ))}
+                        </div>
+                        <span className="text-sm text-slate-500 w-24 text-right flex-shrink-0">完全符合</span>
+                      </div>
+                    </motion.div>
+                  ))}
+
+                  <div className="space-y-3 pt-4 border-t border-slate-200">
+                    <div className="text-center">
+                      <p className="text-base font-medium text-slate-600">
+                        已完成 <span className="text-xl font-bold text-[#4895ff]">{Object.keys(assessmentAnswers).length}</span> / {assessmentQuestions.length} 题
+                      </p>
+                      <div className="mt-2 w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <motion.div
+                          className="h-full bg-[#4895ff] rounded-full"
+                          initial={{ width: 0 }}
+                          animate={{ width: `${(Object.keys(assessmentAnswers).length / assessmentQuestions.length) * 100}%` }}
+                          transition={{ duration: 0.3 }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <Button
+                        variant="outline"
+                        onClick={handleResetAssessment}
+                        className="flex-1 text-slate-600 border-slate-300 h-10 text-sm"
+                      >
+                        <X className="w-4 h-4 mr-1" />
+                        重置答案
+                      </Button>
+                      <Button
+                        onClick={handleSubmitAssessment}
+                        className="flex-1 text-white h-10 text-sm font-semibold"
+                        style={{ backgroundColor: '#4895ff' }}
+                      >
+                        <Sparkles className="w-4 h-4 mr-1" />
+                        提交并生成雷达图
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+        )}
+      </AnimatePresence>
+
+      {/* 编辑资料弹窗 */}
+      <Dialog open={showEditModal} onOpenChange={setShowEditModal}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+              <Edit3 className="w-6 h-6" style={{ color: '#4895ff' }} />
+              编辑个人资料
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-5 py-4 max-h-[70vh] overflow-y-auto">
+            {/* 姓名 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700">姓名</label>
+              <Input
+                value={editForm.name}
+                onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                className="border-slate-300 focus:ring-1 focus:ring-[#4895ff] focus:border-[#4895ff]"
+                placeholder="输入您的姓名"
+              />
+            </div>
+
+            {/* 用户名 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700">用户名</label>
+              <Input
+                value={editForm.username}
+                onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
+                className="border-slate-300 focus:ring-1 focus:ring-[#4895ff] focus:border-[#4895ff]"
+                placeholder="输入用户名（不含@符号）"
+              />
+            </div>
+
+            {/* AI 人设 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700 flex items-center gap-1">
+                <Sparkles className="w-4 h-4" style={{ color: '#4895ff' }} />
+                AI 人设
+              </label>
+              <Select value={editForm.aiPersona} onValueChange={(value) => setEditForm({ ...editForm, aiPersona: value })}>
+                <SelectTrigger className="border-slate-300 focus:ring-1 focus:ring-[#4895ff] focus:border-[#4895ff]">
+                  <SelectValue placeholder="选择您的AI人设" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="全栈架构师">全栈架构师</SelectItem>
+                  <SelectItem value="前端工程师">前端工程师</SelectItem>
+                  <SelectItem value="后端工程师">后端工程师</SelectItem>
+                  <SelectItem value="产品经理">产品经理</SelectItem>
+                  <SelectItem value="UI/UX 设计师">UI/UX 设计师</SelectItem>
+                  <SelectItem value="数据科学家">数据科学家</SelectItem>
+                  <SelectItem value="DevOps 工程师">DevOps 工程师</SelectItem>
+                  <SelectItem value="项目经理">项目经理</SelectItem>
+                  <SelectItem value="技术总监">技术总监</SelectItem>
+                  <SelectItem value="创业者">创业者</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* 个人简介 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700">个人简介</label>
+              <Textarea
+                value={editForm.bio}
+                onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
+                className="min-h-[80px] border-slate-300 focus:ring-1 focus:ring-[#4895ff] focus:border-[#4895ff]"
+                placeholder="简单介绍一下自己..."
+              />
+            </div>
+
+            {/* 公司/学校 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700 flex items-center gap-1">
+                <Building2 className="w-4 h-4" />
+                公司/学校
+              </label>
+              <Input
+                value={editForm.company}
+                onChange={(e) => setEditForm({ ...editForm, company: e.target.value })}
+                className="border-slate-300 focus:ring-1 focus:ring-[#4895ff] focus:border-[#4895ff]"
+                placeholder="输入公司或学校"
+              />
+            </div>
+
+            {/* 地点 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700 flex items-center gap-1">
+                <MapPin className="w-4 h-4" />
+                地点
+              </label>
+              <Input
+                value={editForm.location}
+                onChange={(e) => setEditForm({ ...editForm, location: e.target.value })}
+                className="border-slate-300 focus:ring-1 focus:ring-[#4895ff] focus:border-[#4895ff]"
+                placeholder="例如：北京，中国"
+              />
+            </div>
+
+            {/* 个人网站 */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700 flex items-center gap-1">
+                <LinkIcon className="w-4 h-4" />
+                个人网站
+              </label>
+              <Input
+                value={editForm.website}
+                onChange={(e) => setEditForm({ ...editForm, website: e.target.value })}
+                className="border-slate-300 focus:ring-1 focus:ring-[#4895ff] focus:border-[#4895ff]"
+                placeholder="example.com"
+              />
+            </div>
+          </div>
+
+          <div className="flex gap-3 pt-4 border-t border-slate-200">
+            <Button
+              variant="outline"
+              onClick={() => setShowEditModal(false)}
+              className="flex-1 text-slate-600 border-slate-300"
+            >
+              取消
+            </Button>
+            <Button
+              onClick={handleSaveProfile}
+              className="flex-1 text-white"
+              style={{ backgroundColor: '#4895ff' }}
+            >
+              <Check className="w-4 h-4 mr-2" />
+              保存
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
