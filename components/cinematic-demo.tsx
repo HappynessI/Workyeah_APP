@@ -107,7 +107,7 @@ export function CinematicDemo() {
             ...prev,
             {
               id: "2",
-              sender: "李四",
+              sender: "萧祷",
               content: (
                 <>
                   收到。第一部分需要引用大量

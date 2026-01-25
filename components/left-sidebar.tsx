@@ -203,10 +203,39 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
             <span>共享工作流</span>
           </div>
           <div className="space-y-1">
+            <button
+              onClick={() => router.push("/marketplace")}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
+                isMarketplace ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
+              }`}
+            >
+              <div
+                className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
+                style={{ backgroundColor: '#336df4' }}
+              >
+                浏
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className={`text-base font-medium truncate ${isMarketplace ? "text-black" : "text-gray-500"}`}>
+                  浏览模板
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {/* My Workflows */}
+        <div className="mb-4">
+          <div className="mb-2 flex items-center gap-2 px-2 text-base font-medium text-slate-700">
+            <Workflow className="h-5 w-5" />
+            <span>我的工作流</span>
+          </div>
+          <div className="space-y-1">
             {savedWorkflows.length > 0 ? (
               savedWorkflows.map((workflow, idx) => (
                 <button
                   key={idx}
+                  onClick={() => router.push(`/my-workflows?id=${idx}`)}
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-base text-gray-500 transition-colors hover:bg-white/50"
                 >
                   <Workflow className="h-4 w-4 text-slate-600" />
@@ -214,24 +243,9 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                 </button>
               ))
             ) : (
-              <button
-                onClick={() => router.push("/marketplace")}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-medium transition-colors ${
-                  isMarketplace ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
-                }`}
-              >
-                <div
-                  className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
-                  style={{ backgroundColor: '#336df4' }}
-                >
-                  浏
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className={`text-base font-medium truncate ${isMarketplace ? "text-black" : "text-gray-500"}`}>
-                    浏览模板
-                  </p>
-                </div>
-              </button>
+              <div className="px-3 py-2 text-sm text-slate-400">
+                暂无保存的工作流
+              </div>
             )}
           </div>
         </div>

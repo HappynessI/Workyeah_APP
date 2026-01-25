@@ -30,8 +30,8 @@ const DEMO_SCRIPT: Message[] = [
   {
     id: "2",
     type: "user",
-    sender: "张三（队长）",
-    avatar: "张",
+    sender: "古德奈特（队长）",
+    avatar: "古",
     time: "下午2:15",
     content:
       "大家好！咱们这次近代史论文的选题定为“辛亥革命的历史影响与现代启示”。老师已经发了作业要求和评分标准，我上传到群里了，大家先看看。",
@@ -40,8 +40,8 @@ const DEMO_SCRIPT: Message[] = [
   {
     id: "2b",
     type: "user",
-    sender: "张三（队长）",
-    avatar: "张",
+    sender: "古德奈特（队长）",
+    avatar: "古",
     time: "下午2:15",
     content: "",
     fileAttachment: { name: "历史论文评分标准2024.pdf", size: "245 KB" },
@@ -58,8 +58,8 @@ const DEMO_SCRIPT: Message[] = [
   {
     id: "4",
     type: "user",
-    sender: "李四",
-    avatar: "李",
+    sender: "萧祷",
+    avatar: "萧",
     time: "下午2:17",
     content: "好的。第一部分需要引用大量一级文献，做好史料考证。我先去图书馆找些档案资料。",
     hasTerms: true,
@@ -67,8 +67,8 @@ const DEMO_SCRIPT: Message[] = [
   {
     id: "5",
     type: "user",
-    sender: "王五",
-    avatar: "王",
+    sender: "一墨乾行",
+    avatar: "一",
     time: "下午2:18",
     content: "明白。我负责梳理时代背景和历史分期，这样能更清晰地分析辛亥革命的前因后果。",
     hasTerms: true,
@@ -79,8 +79,8 @@ const DEMO_SCRIPT: Message[] = [
   {
     id: "6",
     type: "user",
-    sender: "李四",
-    avatar: "李",
+    sender: "萧祷",
+    avatar: "萧",
     time: "下午2:21",
     content: "我整理了一些参考资料的读书笔记，上传给大家参考。",
     fileAttachment: { name: "辛亥革命研究笔记.md", size: "28 KB" },
@@ -90,13 +90,13 @@ const DEMO_SCRIPT: Message[] = [
     type: "ai",
     sender: "小耶",
     time: "下午2:21",
-    content: "已解析李四的研究笔记。笔记中详细记录了革命前夕的社会矛盾和清末新政的局限性，对背景分析部分很有帮助。",
+    content: "已解析萧祷的研究笔记。笔记中详细记录了革命前夕的社会矛盾和清末新政的局限性，对背景分析部分很有帮助。",
   },
   {
     id: "7",
     type: "user",
-    sender: "王五",
-    avatar: "王",
+    sender: "一墨乾行",
+    avatar: "一",
     time: "下午2:23",
     content: "我找到了一些历史档案的扫描件，可以作为一级文献引用。",
     fileAttachment: { name: "清末民初档案选编.pdf", size: "3.2 MB" },
@@ -210,11 +210,12 @@ export function DemoChatColumn({ onShowRightPanel }: DemoChatColumnProps) {
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <Avatar className="h-8 w-8">
-                    <AvatarFallback className="bg-emerald-600 text-white">张</AvatarFallback>
+                    <AvatarImage src="/gdnt.jpg" />
+                    <AvatarFallback className="bg-emerald-600 text-white">古</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium">张三</span>
+                      <span className="text-sm font-medium">古德奈特</span>
                       <Badge variant="secondary" className="text-xs">
                         队长
                       </Badge>
@@ -223,18 +224,20 @@ export function DemoChatColumn({ onShowRightPanel }: DemoChatColumnProps) {
                 </div>
                 <div className="flex items-center gap-3">
                   <Avatar className="h-8 w-8">
-                    <AvatarFallback className="bg-blue-600 text-white">李</AvatarFallback>
+                    <AvatarImage src="/xd.jpg" />
+                    <AvatarFallback className="bg-blue-600 text-white">萧</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
-                    <span className="text-sm font-medium">李四</span>
+                    <span className="text-sm font-medium">萧祷</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <Avatar className="h-8 w-8">
-                    <AvatarFallback className="bg-purple-600 text-white">王</AvatarFallback>
+                    <AvatarImage src="/ymqx.jpg" />
+                    <AvatarFallback className="bg-purple-600 text-white">一</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
-                    <span className="text-sm font-medium">王五</span>
+                    <span className="text-sm font-medium">一墨乾行</span>
                   </div>
                 </div>
               </div>

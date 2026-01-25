@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { LeftSidebar, type TaskId } from "@/components/left-sidebar"
 import { ChatColumn } from "@/components/chat-column"
 import { WorkPanel } from "@/components/work-panel"
@@ -18,11 +18,19 @@ const PROJECT_TO_SCENARIO: Record<ProjectId, Scenario> = {
   p3: "business",
 }
 
+interface SavedWorkflowItem {
+  id: string
+  name: string
+  projectName: string
+  workflow: WorkflowData
+  timestamp: string
+}
+
 export default function WorkspaceApp() {
   const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS)
   const [activeProjectId, setActiveProjectId] = useState<ProjectId>("p1")
   const [activeTaskId, setActiveTaskId] = useState<TaskId>(null)
-  const [savedWorkflows, setSavedWorkflows] = useState<string[]>([])
+  const [savedWorkflows, setSavedWorkflows] = useState<SavedWorkflowItem[]>([])
 
   // When selecting a task, clear project selection context
   const handleTaskSelect = (taskId: TaskId) => {
@@ -37,6 +45,19 @@ export default function WorkspaceApp() {
 
   const scenario = PROJECT_TO_SCENARIO[activeProjectId]
   const activeProject = projects.find((p) => p.id === activeProjectId)!
+
+  // 从localStorage加载保存的工作流
+  useEffect(() => {
+    const stored = localStorage.getItem("savedWorkflows")
+    if (stored) {
+      try {
+        const workflows = JSON.parse(stored) as SavedWorkflowItem[]
+        setSavedWorkflows(workflows)
+      } catch (e) {
+        console.error("Failed to parse saved workflows:", e)
+      }
+    }
+  }, [])
 
   const handleUpdateProjectWorkflow = (projectId: ProjectId, workflow: WorkflowData) => {
     setProjects((prev) =>
@@ -64,8 +85,18 @@ export default function WorkspaceApp() {
       hour: "2-digit",
       minute: "2-digit",
     })
-    const newWorkflow = `${activeProject.name} 工作流 (${timestamp})`
-    setSavedWorkflows([...savedWorkflows, newWorkflow])
+    const newWorkflowItem: SavedWorkflowItem = {
+      id: `workflow-${Date.now()}`,
+      name: `${activeProject.name} 工作流`,
+      projectName: activeProject.name,
+      workflow: activeProject.workflow,
+      timestamp,
+    }
+    setSavedWorkflows([...savedWorkflows, newWorkflowItem])
+    
+    // 保存到localStorage
+    const allWorkflows = [...savedWorkflows, newWorkflowItem]
+    localStorage.setItem("savedWorkflows", JSON.stringify(allWorkflows))
   }
 
   return (
@@ -74,7 +105,7 @@ export default function WorkspaceApp() {
         projects={projects}
         activeProjectId={activeProjectId}
         setActiveProjectId={handleProjectSelect}
-        savedWorkflows={savedWorkflows}
+        savedWorkflows={savedWorkflows.map(w => w.name + " (" + w.timestamp + ")")}
         activeTaskId={activeTaskId}
         setActiveTaskId={handleTaskSelect}
       />

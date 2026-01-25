@@ -21,9 +21,26 @@ import {
   Play,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import type { WorkflowData } from "@/lib/project-types"
+
+// 根据人员名称获取头像信息
+const getAvatarInfo = (assignee?: string) => {
+  if (!assignee) return { avatar: null, fallback: "UN", color: "bg-blue-500" }
+  
+  if (assignee.includes("古德奈特")) {
+    return { avatar: "/gdnt.jpg", fallback: "古", color: "bg-emerald-600" }
+  }
+  if (assignee.includes("萧祷")) {
+    return { avatar: "/xd.jpg", fallback: "萧", color: "bg-blue-600" }
+  }
+  if (assignee.includes("一墨乾行")) {
+    return { avatar: "/ymqx.jpg", fallback: "一", color: "bg-purple-600" }
+  }
+  
+  return { avatar: null, fallback: assignee.slice(0, 2), color: "bg-blue-500" }
+}
 
 interface WorkflowEditorModalProps {
   isOpen: boolean
@@ -314,7 +331,7 @@ export function WorkflowEditorModal({
       id: newId,
       type: "member",
       label: "新成员任务",
-      assignee: "张三（队长）",
+      assignee: "古德奈特（队长）",
       status: "待办",
       deadline: new Date().toISOString().split("T")[0],
       x: 300 + Math.random() * 200,
@@ -360,7 +377,7 @@ export function WorkflowEditorModal({
         id: `gen-1-${Date.now()}`,
         type: "member",
         label: "需求分析",
-        assignee: "张三（队长）",
+        assignee: "古德奈特（队长）",
         status: "进行中",
         deadline: "2024-02-10",
         x: baseX - 200,
@@ -370,7 +387,7 @@ export function WorkflowEditorModal({
         id: `gen-2-${Date.now()}`,
         type: "member",
         label: "技术选型",
-        assignee: "李四",
+        assignee: "萧祷",
         status: "待办",
         deadline: "2024-02-15",
         x: baseX + 200,
@@ -560,7 +577,7 @@ export function WorkflowEditorModal({
                   size="sm"
                   onClick={() => setActiveTool("pointer")}
                   className={`gap-1.5 rounded-full px-3 py-2 text-sm ${
-                    activeTool === "pointer" ? "bg-emerald-100 text-emerald-600" : "text-slate-600 hover:bg-slate-100"
+                    activeTool === "pointer" ? "bg-blue-100 text-blue-600" : "text-slate-600 hover:bg-slate-100"
                   }`}
                   title="选择/移动"
                 >
@@ -572,7 +589,7 @@ export function WorkflowEditorModal({
                   size="sm"
                   onClick={() => setActiveTool("hand")}
                   className={`gap-1.5 rounded-full px-3 py-2 text-sm ${
-                    activeTool === "hand" ? "bg-emerald-100 text-emerald-600" : "text-slate-600 hover:bg-slate-100"
+                    activeTool === "hand" ? "bg-blue-100 text-blue-600" : "text-slate-600 hover:bg-slate-100"
                   }`}
                   title="拖动画布"
                 >
@@ -599,7 +616,7 @@ export function WorkflowEditorModal({
                     variant="ghost"
                     size="sm"
                     onClick={() => setAddTaskMenuOpen(!addTaskMenuOpen)}
-                    className="gap-1.5 rounded-full px-3 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700"
+                    className="gap-1.5 rounded-full px-3 py-2 text-sm hover:bg-blue-50 hover:text-blue-700"
                   >
                     <Plus className="h-4 w-4" />
                     添加任务
@@ -873,7 +890,7 @@ export function WorkflowEditorModal({
                         initial={false}
                         animate={{
                           scale: isSelected ? 1.02 : 1,
-                          borderColor: isSelected ? "#10b981" : "transparent",
+                          borderColor: isSelected ? "#3b82f6" : "transparent",
                         }}
                         className={`rounded-xl border-2 bg-white p-4 shadow-lg transition-shadow hover:shadow-xl ${
                           node.type === "ai" ? "bg-purple-50/50" : ""
@@ -884,13 +901,17 @@ export function WorkflowEditorModal({
                             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100">
                               <Sparkles className="h-4 w-4 text-purple-600" />
                             </div>
-                          ) : (
-                            <Avatar className="h-8 w-8 bg-blue-500 text-xs">
-                              <AvatarFallback className="bg-blue-500 text-white">
-                                {node.assignee?.slice(0, 2) || "UN"}
-                              </AvatarFallback>
-                            </Avatar>
-                          )}
+                          ) : (() => {
+                            const avatarInfo = getAvatarInfo(node.assignee)
+                            return (
+                              <Avatar className="h-8 w-8 text-xs">
+                                {avatarInfo.avatar && <AvatarImage src={avatarInfo.avatar} />}
+                                <AvatarFallback className={`${avatarInfo.color} text-white`}>
+                                  {avatarInfo.fallback}
+                                </AvatarFallback>
+                              </Avatar>
+                            )
+                          })()}
                           <div className="flex-1">
                             <div className="font-medium text-slate-900">{node.label}</div>
                             {node.assignee && <div className="mt-1 text-xs text-slate-500">{node.assignee}</div>}
@@ -905,9 +926,9 @@ export function WorkflowEditorModal({
                                 variant="secondary"
                                 className={`mt-2 ${
                                   node.status === "已完成"
-                                    ? "bg-green-100 text-green-700"
+                                    ? "bg-blue-100 text-blue-700"
                                     : node.status === "进行中"
-                                      ? "bg-blue-100 text-blue-700"
+                                      ? "bg-blue-50 text-blue-600"
                                       : "bg-slate-100 text-slate-700"
                                 }`}
                               >
@@ -926,7 +947,7 @@ export function WorkflowEditorModal({
                             onPointerDown={(e) => handleHandlePointerDown(e, node.id, "top")}
                             onPointerUp={(e) => handleHandlePointerUp(e, node.id, "top")}
                           >
-                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-emerald-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-emerald-100" />
+                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-blue-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-blue-100" />
                           </div>
 
                           {/* Right Handle */}
@@ -935,7 +956,7 @@ export function WorkflowEditorModal({
                             onPointerDown={(e) => handleHandlePointerDown(e, node.id, "right")}
                             onPointerUp={(e) => handleHandlePointerUp(e, node.id, "right")}
                           >
-                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-emerald-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-emerald-100" />
+                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-blue-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-blue-100" />
                           </div>
 
                           {/* Bottom Handle */}
@@ -944,7 +965,7 @@ export function WorkflowEditorModal({
                             onPointerDown={(e) => handleHandlePointerDown(e, node.id, "bottom")}
                             onPointerUp={(e) => handleHandlePointerUp(e, node.id, "bottom")}
                           >
-                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-emerald-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-emerald-100" />
+                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-blue-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-blue-100" />
                           </div>
 
                           {/* Left Handle */}
@@ -953,7 +974,7 @@ export function WorkflowEditorModal({
                             onPointerDown={(e) => handleHandlePointerDown(e, node.id, "left")}
                             onPointerUp={(e) => handleHandlePointerUp(e, node.id, "left")}
                           >
-                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-emerald-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-emerald-100" />
+                            <div className="h-3 w-3 cursor-crosshair rounded-full border-2 border-blue-500 bg-white shadow-md transition-all hover:scale-125 hover:bg-blue-100" />
                           </div>
                         </>
                       )}
@@ -1006,9 +1027,9 @@ export function WorkflowEditorModal({
                               onChange={(e) => handleUpdateNode("assignee", e.target.value)}
                               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                             >
-                              <option value="张三（队长）">张三（队长）</option>
-                              <option value="李四">李四</option>
-                              <option value="王五">王五</option>
+                              <option value="古德奈特（队长）">古德奈特（队长）</option>
+                              <option value="萧祷">萧祷</option>
+                              <option value="一墨乾行">一墨乾行</option>
                             </select>
                           </div>
 

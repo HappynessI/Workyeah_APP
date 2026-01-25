@@ -453,7 +453,7 @@ export function WorkPanel({
                           <h1 className="mb-4 text-4xl font-bold text-slate-900">西学东渐运动：历史分析</h1>
                           <p className="text-lg text-slate-600">对现代中国发展的影响</p>
                           <div className="mt-6 text-sm text-slate-500">
-                            <p>张三、李四、王伟</p>
+                            <p>古德奈特、萧祷、一墨乾行</p>
                             <p>现代历史课程</p>
                             <p>{new Date().toLocaleDateString()}</p>
                           </div>
@@ -481,7 +481,7 @@ export function WorkPanel({
                             </p>
                           </div>
                           <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 text-xs">
-                            已完成 • 张三
+                            已完成 • 古德奈特
                           </Badge>
                         </div>
 
@@ -506,7 +506,7 @@ export function WorkPanel({
                             社会影响同样深远。该运动通过强调技术技能和实践知识，挑战了传统的中国士大夫文化
                             <span className="inline-block h-3 w-1 bg-blue-600 animate-pulse ml-1"></span>
                           </p>
-                          <Badge className="bg-blue-600 text-white text-xs">进行中 • 李四正在输入...</Badge>
+                          <Badge className="bg-blue-600 text-white text-xs">进行中 • 萧祷正在输入...</Badge>
                         </div>
 
                         <div className="relative mb-10 opacity-40">
@@ -522,7 +522,7 @@ export function WorkPanel({
                             [本章将分析洋务运动的成就和局限性，探讨为何改革最终未能阻止中国在甲午战争中战败...]
                           </p>
                           <Badge variant="outline" className="text-xs mt-4">
-                            待办 • 王伟
+                            待办 • 一墨乾行
                           </Badge>
                         </div>
 

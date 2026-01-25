@@ -2,12 +2,14 @@
 
 import { useState } from "react"
 import { LeftSidebar } from "@/components/left-sidebar"
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react"
+import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react"
 import type { ProjectId } from "@/lib/project-types"
 import { initialProjects } from "@/lib/initial-projects"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 
-// Mock schedule data
-const scheduleData: Record<string, { time: string; title: string; color: string }[]> = {
+// Initial schedule data
+const initialScheduleData: Record<string, { time: string; title: string; color: string }[]> = {
   "2026-01-22": [
     { time: "09:00", title: "团队晨会", color: "#4895ff" },
     { time: "10:30", title: "产品需求评审", color: "#10b981" },
@@ -25,10 +27,26 @@ const scheduleData: Record<string, { time: string; title: string; color: string 
   ],
 }
 
+const colorOptions = [
+  { name: "蓝色", value: "#4895ff" },
+  { name: "绿色", value: "#10b981" },
+  { name: "橙色", value: "#f59e0b" },
+  { name: "紫色", value: "#8b5cf6" },
+  { name: "红色", value: "#ef4444" },
+  { name: "粉色", value: "#ec4899" },
+]
+
 export default function CalendarPage() {
   const [activeProjectId, setActiveProjectId] = useState<ProjectId>("p1")
   const [currentDate, setCurrentDate] = useState(new Date(2026, 0, 22)) // January 22, 2026
   const [selectedDate, setSelectedDate] = useState(new Date(2026, 0, 22))
+  const [scheduleData, setScheduleData] = useState(initialScheduleData)
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false)
+  const [newEvent, setNewEvent] = useState({
+    title: "",
+    time: "09:00",
+    color: "#4895ff"
+  })
 
   const year = currentDate.getFullYear()
   const month = currentDate.getMonth()
@@ -66,6 +84,37 @@ export default function CalendarPage() {
 
   const selectedDateKey = formatDateKey(selectedDate)
   const daySchedule = scheduleData[selectedDateKey] || []
+
+  const handleAddEvent = () => {
+    if (!newEvent.title.trim()) {
+      alert("请输入日程标题")
+      return
+    }
+
+    const dateKey = formatDateKey(selectedDate)
+    const updatedSchedule = { ...scheduleData }
+    
+    if (!updatedSchedule[dateKey]) {
+      updatedSchedule[dateKey] = []
+    }
+    
+    updatedSchedule[dateKey] = [
+      ...updatedSchedule[dateKey],
+      {
+        time: newEvent.time,
+        title: newEvent.title,
+        color: newEvent.color
+      }
+    ].sort((a, b) => a.time.localeCompare(b.time))
+    
+    setScheduleData(updatedSchedule)
+    setIsAddModalOpen(false)
+    setNewEvent({
+      title: "",
+      time: "09:00",
+      color: "#4895ff"
+    })
+  }
 
   const isToday = (day: number) => {
     return day === 22 && month === 0 && year === 2026
@@ -185,8 +234,9 @@ export default function CalendarPage() {
               </p>
             </div>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-white shadow-md hover:shadow-lg transition-all hover:scale-105"
-              style={{ backgroundColor: '#4895ff' }}
+              onClick={() => setIsAddModalOpen(true)}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white border-2 hover:bg-blue-50 shadow-md hover:shadow-lg transition-all hover:scale-105"
+              style={{ borderColor: '#4895ff', color: '#4895ff' }}
               title="新增日程"
             >
               <Plus className="h-5 w-5" />
@@ -227,6 +277,94 @@ export default function CalendarPage() {
           </div>
         </div>
       </div>
+
+      {/* Add Event Modal */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 animate-fadeInUp">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-slate-200">
+              <h3 className="text-xl font-semibold text-slate-900">新增日程</h3>
+              <button
+                onClick={() => setIsAddModalOpen(false)}
+                className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
+              >
+                <X className="h-5 w-5 text-slate-500" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 space-y-4">
+              {/* Date Display */}
+              <div className="bg-blue-50 rounded-lg p-3">
+                <p className="text-sm text-slate-600">日期</p>
+                <p className="text-base font-medium text-slate-900">
+                  {selectedDate.getFullYear()}年{selectedDate.getMonth() + 1}月{selectedDate.getDate()}日
+                </p>
+              </div>
+
+              {/* Title Input */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-slate-700">日程标题 *</label>
+                <Input
+                  type="text"
+                  placeholder="请输入日程标题"
+                  value={newEvent.title}
+                  onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
+                  className="h-12 rounded-xl border-slate-200 focus:border-[#4895ff] focus:ring-[#4895ff]"
+                />
+              </div>
+
+              {/* Time Input */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-slate-700">时间</label>
+                <Input
+                  type="time"
+                  value={newEvent.time}
+                  onChange={(e) => setNewEvent({ ...newEvent, time: e.target.value })}
+                  className="h-12 rounded-xl border-slate-200 focus:border-[#4895ff] focus:ring-[#4895ff]"
+                />
+              </div>
+
+              {/* Color Picker */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-slate-700">标签颜色</label>
+                <div className="grid grid-cols-6 gap-2">
+                  {colorOptions.map((color) => (
+                    <button
+                      key={color.value}
+                      onClick={() => setNewEvent({ ...newEvent, color: color.value })}
+                      className={`h-10 rounded-lg border-2 transition-all hover:scale-105 ${
+                        newEvent.color === color.value ? "border-slate-900 scale-105" : "border-transparent"
+                      }`}
+                      style={{ backgroundColor: color.value }}
+                      title={color.name}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex gap-3 p-6 border-t border-slate-200">
+              <Button
+                variant="outline"
+                onClick={() => setIsAddModalOpen(false)}
+                className="flex-1 h-12 rounded-xl border-slate-200 hover:bg-slate-50"
+              >
+                取消
+              </Button>
+              <Button
+                onClick={handleAddEvent}
+                className="flex-1 h-12 rounded-xl text-white"
+                style={{ backgroundColor: '#4895ff' }}
+              >
+                确认添加
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

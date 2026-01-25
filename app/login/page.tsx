@@ -44,11 +44,15 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen w-full flex" style={{ backgroundColor: '#e0e6f7' }}>
       {/* Left Side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12" style={{ backgroundColor: '#336df4' }}>
+      <div className="hidden lg:flex lg:w-1/4 flex-col justify-between p-12 relative overflow-hidden" style={{ backgroundColor: '#336df4' }}>
         <div>
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-xl bg-white/20 flex items-center justify-center">
-              <span className="text-2xl font-bold text-white">W</span>
+            <div className="h-14 w-14 rounded-full bg-white flex items-center justify-center overflow-hidden shadow-lg">
+              <img 
+                src="/littleyeah.png" 
+                alt="WorkYeah" 
+                className="h-full w-full object-cover"
+              />
             </div>
             <span className="text-2xl font-bold text-white">WorkYeah</span>
           </div>
@@ -84,19 +88,42 @@ export default function LoginPage() {
           </div>
         </div>
         
-        <div className="text-white/60 text-sm">
-          © 2026 WorkYeah. All rights reserved.
+        <div className="space-y-4">
+          <div className="w-full flex justify-center">
+            <img 
+              src="/login2.png" 
+              alt="WorkYeah Illustration" 
+              className="w-full max-w-xs object-contain"
+            />
+          </div>
+          <div className="text-white/60 text-sm text-center">
+            © 2026 WorkYeah. All rights reserved.
+          </div>
         </div>
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="flex-1 flex items-center justify-center p-8">
-        <div className="w-full max-w-md">
-          <div className="bg-white rounded-3xl shadow-xl p-8">
+      <div className="flex-1 flex items-center justify-center p-8 relative overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute bottom-0 left-0 right-0 h-full bg-no-repeat bg-bottom bg-contain opacity-30 pointer-events-none"
+          style={{ 
+            backgroundImage: 'url(/login.png)',
+            backgroundSize: 'contain',
+            backgroundPosition: 'center bottom'
+          }}
+        />
+        
+        <div className="w-full max-w-md relative z-10">
+          <div className="bg-white rounded-3xl shadow-xl p-8 animate-fadeInUp">
             {/* Mobile Logo */}
             <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#336df4' }}>
-                <span className="text-xl font-bold text-white">W</span>
+              <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center overflow-hidden shadow-md">
+                <img 
+                  src="/littleyeah.png" 
+                  alt="WorkYeah" 
+                  className="h-full w-full object-cover"
+                />
               </div>
               <span className="text-xl font-bold text-slate-900">WorkYeah</span>
             </div>

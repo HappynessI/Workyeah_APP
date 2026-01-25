@@ -49,7 +49,18 @@ export function WorkflowPreview({ nodes, edges, scale = 0.5 }: WorkflowPreviewPr
 
   const getInitials = (name?: string) => {
     if (!name) return "?"
+    if (name.includes("古德奈特")) return "古"
+    if (name.includes("萧祷")) return "萧"
+    if (name.includes("一墨乾行")) return "一"
     return name.charAt(0).toUpperCase()
+  }
+
+  const getAvatarColor = (name?: string) => {
+    if (!name) return "#3b82f6"
+    if (name.includes("古德奈特")) return "#059669" // emerald-600
+    if (name.includes("萧祷")) return "#2563eb" // blue-600
+    if (name.includes("一墨乾行")) return "#9333ea" // purple-600
+    return "#3b82f6" // default blue
   }
 
   return (
@@ -127,7 +138,7 @@ export function WorkflowPreview({ nodes, edges, scale = 0.5 }: WorkflowPreviewPr
             {/* 负责人头像和信息 */}
             {node.assignee && (
               <g>
-                <circle cx={node.x + 24} cy={node.y + 52} r="14" fill="#3b82f6" />
+                <circle cx={node.x + 24} cy={node.y + 52} r="14" fill={getAvatarColor(node.assignee)} />
                 <text
                   x={node.x + 24}
                   y={node.y + 52}
