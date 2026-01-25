@@ -59,8 +59,8 @@ export function WorkPanel({
 
   return (
     <>
-      <div className="flex flex-1 flex-col bg-white">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex h-full flex-col">
+      <div className="flex flex-col h-full bg-white">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col h-full">
           {/* Tabs Header - 转换所有标签为中文 */}
           <div className="border-b border-slate-200 px-6">
             <TabsList className="h-16 w-full justify-start gap-1 bg-transparent p-0">
@@ -100,7 +100,7 @@ export function WorkPanel({
           {showContentOnly ? (
             <>
               {/* Task Tree Tab - 转换任务相关文本为中文 */}
-              <TabsContent value="tasks" className="flex-1 overflow-hidden p-6 m-0">
+              <TabsContent value="tasks" className="flex-1 p-6 m-0 overflow-y-auto">
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="text-xl font-semibold text-slate-900">项目工作分解结构</h3>
                   <Button
@@ -113,7 +113,7 @@ export function WorkPanel({
                   </Button>
                 </div>
 
-                <div className="space-y-2 overflow-y-auto">
+                <div className="space-y-2">
                   {/* Task 1 - 史料搜集 */}
                   <div className="rounded-lg border-2 border-slate-200" style={{ backgroundColor: '#e4edfc' }}>
                     <button
@@ -392,15 +392,15 @@ export function WorkPanel({
               </TabsContent>
 
               {/* Assets Tab */}
-              <TabsContent value="assets" className="flex-1 overflow-hidden m-0">
+              <TabsContent value="assets" className="flex-1 m-0">
                 <SmartAssetsPanel scenario={scenario} />
               </TabsContent>
 
               {/* History Report Preview - 转换报告相关文本为中文 */}
               {scenario === "history" && (
-                <TabsContent value="preview" className="flex-1 overflow-hidden m-0">
-                  <div className="flex h-full flex-col">
-                    <div className="border-b border-slate-200 px-6 py-3 bg-white">
+                <TabsContent value="preview" className="flex-1 m-0 overflow-y-auto">
+                  <div className="flex flex-col">
+                    <div className="border-b border-slate-200 px-6 py-3 bg-white sticky top-0 z-10">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Badge variant="outline" className="border-slate-400 text-black text-sm">
@@ -447,7 +447,7 @@ export function WorkPanel({
                       </div>
                     </div>
 
-                    <div className="flex-1 overflow-y-auto bg-slate-50 p-6">
+                    <div className="bg-slate-50 p-6">
                       <div className="mx-auto max-w-4xl rounded-lg border border-slate-200 bg-white p-12 shadow-sm font-serif">
                         <div className="mb-12 text-center border-b-2 border-slate-900 pb-8">
                           <h1 className="mb-4 text-4xl font-bold text-slate-900">西学东渐运动：历史分析</h1>
@@ -550,9 +550,9 @@ export function WorkPanel({
 
               {/* Business SWOT Dashboard - 转换SWOT仪表板为中文 */}
               {scenario === "business" && (
-                <TabsContent value="dashboard" className="flex-1 overflow-hidden m-0">
-                  <div className="flex h-full flex-col">
-                    <div className="border-b border-slate-200 px-6 py-3 bg-white">
+                <TabsContent value="dashboard" className="flex-1 m-0 overflow-y-auto">
+                  <div className="flex flex-col">
+                    <div className="border-b border-slate-200 px-6 py-3 bg-white sticky top-0 z-10">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Badge variant="outline" className="border-slate-400 text-black text-sm">
@@ -599,7 +599,7 @@ export function WorkPanel({
                       </div>
                     </div>
 
-                    <div className="flex-1 overflow-y-auto bg-slate-50 p-6">
+                    <div className="bg-slate-50 p-6">
                       <div className="mx-auto max-w-6xl space-y-6">
                         {/* SWOT Matrix - 2x2 Grid */}
                         <div className="grid grid-cols-2 gap-4">
@@ -815,10 +815,10 @@ export function WorkPanel({
 
               {/* Default Preview Tab - 转换默认预览为中文 */}
               {scenario === "default" && (
-                <TabsContent value="preview" className="flex-1 overflow-hidden m-0">
-                  <div className="flex h-full flex-col">
+                <TabsContent value="preview" className="flex-1 m-0 overflow-y-auto">
+                  <div className="flex flex-col">
                     {/* Preview Toolbar */}
-                    <div className="border-b border-slate-200 px-6 py-3 bg-white">
+                    <div className="border-b border-slate-200 px-6 py-3 bg-white sticky top-0 z-10">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Badge variant="outline" className="border-slate-400 text-black text-sm">
@@ -866,7 +866,7 @@ export function WorkPanel({
                     </div>
 
                     {/* Document Preview */}
-                    <div className="flex-1 overflow-y-auto bg-slate-50 p-6">
+                    <div className="bg-slate-50 p-6">
                       <div className="mx-auto max-w-4xl rounded-lg border border-slate-200 bg-white p-12 shadow-sm">
                         {/* Document Header */}
                         <div className="mb-8 border-b border-slate-200 pb-6">

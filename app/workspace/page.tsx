@@ -43,8 +43,12 @@ export default function WorkspaceApp() {
     setActiveTaskId(null)
   }
 
-  const scenario = PROJECT_TO_SCENARIO[activeProjectId]
-  const activeProject = projects.find((p) => p.id === activeProjectId)!
+  // 确保始终有活动项目
+  useEffect(() => {
+    if (!activeProjectId || !projects.find((p) => p.id === activeProjectId)) {
+      setActiveProjectId("p1")
+    }
+  }, [activeProjectId, projects])
 
   // 从localStorage加载保存的工作流
   useEffect(() => {
@@ -58,6 +62,14 @@ export default function WorkspaceApp() {
       }
     }
   }, [])
+
+  const scenario = PROJECT_TO_SCENARIO[activeProjectId]
+  const activeProject = projects.find((p) => p.id === activeProjectId)
+  
+  // 如果没有活动项目，返回加载状态
+  if (!activeProject) {
+    return null
+  }
 
   const handleUpdateProjectWorkflow = (projectId: ProjectId, workflow: WorkflowData) => {
     setProjects((prev) =>

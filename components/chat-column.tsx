@@ -9,11 +9,25 @@ import type { Scenario } from "@/app/page"
 import { useState, useRef, useEffect } from "react"
 import { TerminologyTooltip } from "@/components/ui/terminology-tooltip"
 
+interface ChatMessage {
+  id: string
+  sender: string
+  content: string
+  time: string
+  avatar?: string
+  initials: string
+  color: string
+}
+
 export function ChatColumn({ scenario }: { scenario: Scenario }) {
   const [memberMenuOpen, setMemberMenuOpen] = useState(false)
   const [isEditingName, setIsEditingName] = useState(false)
   const [groupName, setGroupName] = useState("")
+  const [userMessages, setUserMessages] = useState<ChatMessage[]>([])
+  const [messageInput, setMessageInput] = useState("")
   const inputRef = useRef<HTMLInputElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const messagesEndRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (isEditingName && inputRef.current) {
@@ -21,6 +35,11 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
       inputRef.current.select()
     }
   }, [isEditingName])
+
+  useEffect(() => {
+    // 滚动到底部
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [userMessages])
 
   const getProjectInfo = () => {
     if (scenario === "history") {
@@ -67,6 +86,38 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
       setGroupName(projectInfo.name)
     }
   }, [projectInfo.name, groupName])
+
+  const handleSendMessage = () => {
+    if (!messageInput.trim()) return
+
+    const now = new Date()
+    const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`
+
+    const newMessage: ChatMessage = {
+      id: Date.now().toString(),
+      sender: "古德奈特",
+      content: messageInput,
+      time: timeString,
+      avatar: "/gdnt.jpg",
+      initials: "古",
+      color: "emerald"
+    }
+
+    setUserMessages(prev => [...prev, newMessage])
+    setMessageInput("")
+    
+    // 重置textarea高度
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto'
+    }
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      handleSendMessage()
+    }
+  }
 
   return (
     <div className="flex h-full w-full flex-col">
@@ -615,21 +666,51 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
             </div>
           </>
         )}
+
+        {/* 用户发送的消息 */}
+        {userMessages.map((message) => (
+          <div key={message.id} className="flex justify-end gap-3">
+            <div className="flex flex-col items-end">
+              <div className="mb-1 flex items-baseline gap-2">
+                <span className="text-sm text-slate-500">{message.time}</span>
+                <span className="text-base font-medium text-slate-900">{message.sender}</span>
+              </div>
+              <div className="w-fit max-w-[70%] rounded-lg px-4 py-2.5 text-base text-black shadow-sm" style={{ backgroundColor: '#d1e3ff' }}>
+                {message.content}
+              </div>
+            </div>
+            <Avatar className="h-10 w-10 flex-shrink-0">
+              <AvatarImage src={message.avatar} />
+              <AvatarFallback className="bg-emerald-600 text-white">{message.initials}</AvatarFallback>
+            </Avatar>
+          </div>
+        ))}
+
+        <div ref={messagesEndRef} />
       </div>
 
       {/* 聊天输入框 */}
       <div className="border-t border-slate-200 p-4">
         <div className="flex flex-col rounded-lg border border-slate-300 bg-white px-4 py-3">
           <textarea
+            ref={textareaRef}
             placeholder="输入消息..."
             rows={2}
+            value={messageInput}
+            onChange={(e) => setMessageInput(e.target.value)}
+            onKeyDown={handleKeyDown}
             className="w-full resize-none bg-transparent text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
           />
           <div className="flex items-center justify-end gap-3 mt-2">
             <button className="text-slate-400 transition-colors hover:text-slate-600">
               <Paperclip className="h-6 w-6" />
             </button>
-            <button className="text-slate-400 transition-colors hover:text-slate-600">
+            <button 
+              onClick={handleSendMessage}
+              className="text-slate-400 transition-colors hover:text-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={!messageInput.trim()}
+              style={messageInput.trim() ? { color: '#4895ff' } : {}}
+            >
               <Send className="h-6 w-6" />
             </button>
           </div>

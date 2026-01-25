@@ -64,6 +64,12 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
   const [selectedFiles, setSelectedFiles] = useState<File[]>([])
   const [uploadSuccess, setUploadSuccess] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  
+  // 动态文件列表状态 - 存储古德奈特的文件（初始2个文件）
+  const [gudeFiles, setGudeFiles] = useState<Asset[]>([
+    { id: "1", name: "需求文档.pdf", type: "PDF 文档", icon: FileText, color: "" },
+    { id: "2", name: "UI设计稿.sketch", type: "设计文件", icon: Palette, color: "" },
+  ])
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -73,14 +79,31 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
   }
 
   const handleUpload = () => {
-    if (selectedFiles.length > 0) {
-      setUploadSuccess(true)
-      setTimeout(() => {
-        setIsUploadModalOpen(false)
-        setSelectedFiles([])
-        setUploadSuccess(false)
-      }, 1500)
+    // 直接添加一个虚假文件，不管用户是否选择了文件
+    setUploadSuccess(true)
+    
+    const newFile: Asset = {
+      id: `file-${Date.now()}`,
+      name: `上传文件_${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.pdf`,
+      type: "PDF 文档",
+      icon: FileText,
+      color: ""
     }
+    
+    // 将新文件添加到古德奈特的文件列表
+    setGudeFiles(prev => [...prev, newFile])
+    
+    // 确保切换到"按成员"视图模式
+    setViewMode("member")
+    
+    // 自动展开古德奈特的文件夹
+    setExpandedFolder("member1")
+    
+    setTimeout(() => {
+      setIsUploadModalOpen(false)
+      setSelectedFiles([])
+      setUploadSuccess(false)
+    }, 1500)
   }
 
   const handleDrop = (e: React.DragEvent) => {
@@ -137,7 +160,7 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
           {
             id: "member1",
             name: "古德奈特",
-            count: 4,
+            count: gudeFiles.length, // 动态文件数量
             icon: "avatar",
             avatarColor: "bg-emerald-600",
             avatarInitials: "古",
@@ -173,12 +196,8 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
     if (scenario === "default") {
       if (viewMode === "member") {
         if (folderId === "member1") {
-          return [
-            { id: "1", name: "用户界面模型.sketch", type: "设计文件", icon: Palette, color: "" },
-            { id: "2", name: "药物提醒流程图.png", type: "图片", icon: ImageIcon, color: "" },
-            { id: "3", name: "无障碍设计指南.pdf", type: "文档", icon: FileText, color: "" },
-            { id: "4", name: "老年人用户研究.docx", type: "文档", icon: FileText, color: "" },
-          ]
+          // 返回动态文件列表
+          return gudeFiles
         } else if (folderId === "member2") {
           return [
             { id: "5", name: "前端组件库.zip", type: "代码", icon: Code, color: "" },
@@ -689,11 +708,11 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
                 </Button>
                 <Button
                   onClick={handleUpload}
-                  disabled={selectedFiles.length === 0 || uploadSuccess}
+                  disabled={uploadSuccess}
                   className="text-white"
                   style={{ backgroundColor: '#4895ff' }}
                 >
-                  上传 {selectedFiles.length > 0 && `(${selectedFiles.length})`}
+                  上传
                 </Button>
               </div>
             </motion.div>
