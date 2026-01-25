@@ -1,0 +1,114 @@
+"use client"
+
+import { useState } from "react"
+import { LeftSidebar, type TaskId } from "@/components/left-sidebar"
+import { ChatColumn } from "@/components/chat-column"
+import { WorkPanel } from "@/components/work-panel"
+import { XiaoYeCopilot } from "@/components/xiao-ye-copilot"
+import { TaskDetailPanel } from "@/components/task-detail-panel"
+import { XiaoYeTaskBreakdown } from "@/components/xiaoye-task-breakdown"
+import { INITIAL_PROJECTS } from "@/lib/initial-projects"
+import type { Project, ProjectId, WorkflowData } from "@/lib/project-types"
+
+export type Scenario = "history" | "business" | "default"
+
+const PROJECT_TO_SCENARIO: Record<ProjectId, Scenario> = {
+  p1: "default",
+  p2: "history",
+  p3: "business",
+}
+
+export default function WorkspaceApp() {
+  const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS)
+  const [activeProjectId, setActiveProjectId] = useState<ProjectId>("p1")
+  const [activeTaskId, setActiveTaskId] = useState<TaskId>(null)
+  const [savedWorkflows, setSavedWorkflows] = useState<string[]>([])
+
+  // When selecting a task, clear project selection context
+  const handleTaskSelect = (taskId: TaskId) => {
+    setActiveTaskId(taskId)
+  }
+
+  // When selecting a project, clear task selection
+  const handleProjectSelect = (projectId: ProjectId) => {
+    setActiveProjectId(projectId)
+    setActiveTaskId(null)
+  }
+
+  const scenario = PROJECT_TO_SCENARIO[activeProjectId]
+  const activeProject = projects.find((p) => p.id === activeProjectId)!
+
+  const handleUpdateProjectWorkflow = (projectId: ProjectId, workflow: WorkflowData) => {
+    setProjects((prev) =>
+      prev.map((p) =>
+        p.id === projectId
+          ? {
+              ...p,
+              workflow,
+              lastModified: new Date().toLocaleString("zh-CN", {
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+              }),
+            }
+          : p,
+      ),
+    )
+  }
+
+  const handleWorkflowSave = () => {
+    const timestamp = new Date().toLocaleString("zh-CN", {
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+    const newWorkflow = `${activeProject.name} 工作流 (${timestamp})`
+    setSavedWorkflows([...savedWorkflows, newWorkflow])
+  }
+
+  return (
+    <div className="flex h-screen w-full overflow-hidden" style={{ backgroundColor: '#e0e6f7' }}>
+      <LeftSidebar
+        projects={projects}
+        activeProjectId={activeProjectId}
+        setActiveProjectId={handleProjectSelect}
+        savedWorkflows={savedWorkflows}
+        activeTaskId={activeTaskId}
+        setActiveTaskId={handleTaskSelect}
+      />
+      
+      {/* Task View Mode - When a task is selected */}
+      {activeTaskId ? (
+        <div className="flex flex-1 gap-2 p-2">
+          <div className="flex-1 rounded-2xl bg-white shadow-sm overflow-hidden">
+            <TaskDetailPanel taskId={activeTaskId} />
+          </div>
+          <div className="w-[500px] rounded-2xl bg-white shadow-sm overflow-hidden">
+            <XiaoYeTaskBreakdown taskId={activeTaskId} />
+          </div>
+        </div>
+      ) : (
+        /* Project View Mode - Default */
+        <div className="flex flex-1 gap-2 p-2">
+          <div className="flex-1 rounded-2xl bg-white shadow-sm overflow-hidden">
+            <ChatColumn scenario={scenario} />
+          </div>
+          <div className="w-[600px] rounded-2xl bg-white shadow-sm overflow-hidden">
+            <WorkPanel
+              scenario={scenario}
+              projectName={activeProject.name}
+              workflow={activeProject.workflow}
+              onWorkflowUpdate={(workflow) => handleUpdateProjectWorkflow(activeProjectId, workflow)}
+              onWorkflowSave={handleWorkflowSave}
+              showContentOnly={true}
+            />
+          </div>
+        </div>
+      )}
+      <XiaoYeCopilot />
+    </div>
+  )
+}
+

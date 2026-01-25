@@ -4,8 +4,14 @@ import { useState } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { WorkflowEditorModal } from "@/components/workflow-editor-modal"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import {
   FileText,
   ListTree,
@@ -133,7 +139,8 @@ export function WorkPanel({
                             {scenario === "history" ? "1.1 一级文献筛选（清史稿、洋务运动档案）" : "1.1 用户访谈"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/gdnt.jpg" />
+                            <AvatarFallback className="bg-emerald-600 text-white">古</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -142,7 +149,8 @@ export function WorkPanel({
                             {scenario === "history" ? "1.2 二手资料阅读（现代学者研究）" : "1.2 功能优先级"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/xd.jpg" />
+                            <AvatarFallback className="bg-blue-600 text-white">萧</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -151,7 +159,8 @@ export function WorkPanel({
                             {scenario === "history" ? "1.3 史料考证与真实性验证" : "1.3 竞品分析"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/ymqx.jpg" />
+                            <AvatarFallback className="bg-purple-600 text-white">一</AvatarFallback>
                           </Avatar>
                         </div>
                       </div>
@@ -183,7 +192,8 @@ export function WorkPanel({
                             {scenario === "history" ? "2.1 晚清政治经济形势梳理" : "2.1 低保真原型"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/gdnt.jpg" />
+                            <AvatarFallback className="bg-emerald-600 text-white">古</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -192,7 +202,8 @@ export function WorkPanel({
                             {scenario === "history" ? "2.2 列强侵略与民族危机" : "2.2 UI视觉设计"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/xd.jpg" />
+                            <AvatarFallback className="bg-blue-600 text-white">萧</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -201,7 +212,8 @@ export function WorkPanel({
                             {scenario === "history" ? "2.3 社会思潮演变分析" : "2.3 交互动效"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/ymqx.jpg" />
+                            <AvatarFallback className="bg-purple-600 text-white">一</AvatarFallback>
                           </Avatar>
                         </div>
                       </div>
@@ -233,7 +245,8 @@ export function WorkPanel({
                             {scenario === "history" ? "3.1 洋务运动起因（鸦片战争后）" : "3.1 数据库架构"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/gdnt.jpg" />
+                            <AvatarFallback className="bg-emerald-600 text-white">古</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -242,7 +255,8 @@ export function WorkPanel({
                             {scenario === "history" ? "3.2 军事工业改革（安庆内军械所）" : "3.2 API接口"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/xd.jpg" />
+                            <AvatarFallback className="bg-blue-600 text-white">萧</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -251,7 +265,8 @@ export function WorkPanel({
                             {scenario === "history" ? "3.3 民用工业发展（轮船招商局）" : "3.3 身份验证"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/ymqx.jpg" />
+                            <AvatarFallback className="bg-purple-600 text-white">一</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -260,7 +275,8 @@ export function WorkPanel({
                             {scenario === "history" ? "3.4 教育改革（京师同文馆）" : "3.4 支付集成"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/gdnt.jpg" />
+                            <AvatarFallback className="bg-emerald-600 text-white">古</AvatarFallback>
                           </Avatar>
                         </div>
                       </div>
@@ -292,7 +308,8 @@ export function WorkPanel({
                             {scenario === "history" ? "4.1 积极影响分析（工业基础）" : "4.1 单元测试"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/xd.jpg" />
+                            <AvatarFallback className="bg-blue-600 text-white">萧</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -301,7 +318,8 @@ export function WorkPanel({
                             {scenario === "history" ? "4.2 局限性探讨（体制束缚）" : "4.2 集成测试"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/ymqx.jpg" />
+                            <AvatarFallback className="bg-purple-600 text-white">一</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -310,7 +328,8 @@ export function WorkPanel({
                             {scenario === "history" ? "4.3 对后世改革的启示" : "4.3 性能优化"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/gdnt.jpg" />
+                            <AvatarFallback className="bg-emerald-600 text-white">古</AvatarFallback>
                           </Avatar>
                         </div>
                       </div>
@@ -342,7 +361,8 @@ export function WorkPanel({
                             {scenario === "history" ? "5.1 摘要与关键词撰写" : "5.1 服务器部署"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/gdnt.jpg" />
+                            <AvatarFallback className="bg-emerald-600 text-white">古</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -351,7 +371,8 @@ export function WorkPanel({
                             {scenario === "history" ? "5.2 引用格式统一（芝加哥格式）" : "5.2 域名配置"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/xd.jpg" />
+                            <AvatarFallback className="bg-blue-600 text-white">萧</AvatarFallback>
                           </Avatar>
                         </div>
                         <div className="flex items-center gap-2 py-1.5">
@@ -360,7 +381,8 @@ export function WorkPanel({
                             {scenario === "history" ? "5.3 语言润色与查重检查" : "5.3 监控配置"}
                           </span>
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                            <AvatarImage src="/ymqx.jpg" />
+                            <AvatarFallback className="bg-purple-600 text-white">一</AvatarFallback>
                           </Avatar>
                         </div>
                       </div>
@@ -378,22 +400,50 @@ export function WorkPanel({
               {scenario === "history" && (
                 <TabsContent value="preview" className="flex-1 overflow-hidden m-0">
                   <div className="flex h-full flex-col">
-                    <div className="border-b border-slate-200 bg-slate-50 px-6 py-3">
+                    <div className="border-b border-slate-200 px-6 py-3 bg-white">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="border-emerald-600 text-emerald-700">
-                            <div className="mr-1 h-1.5 w-1.5 rounded-full bg-emerald-600"></div>
-                            实时协作
+                          <Badge variant="outline" className="border-slate-400 text-black text-sm">
+                            <div className="mr-1 h-2 w-2 rounded-full bg-slate-900"></div>
+                            实时渲染
                           </Badge>
-                          <span className="text-xs text-slate-500">李四正在撰写...</span>
+                          <span className="text-sm text-slate-500">最后更新 2分钟前</span>
                         </div>
-                        <Button
-                          size="sm"
-                          className="gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm hover:shadow-md"
-                        >
-                          <Download className="h-4 w-4" />
-                          导出为Word
-                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="sm"
+                              className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
+                              variant="ghost"
+                            >
+                              <Download className="h-5 w-5" />
+                              导出
+                              <ChevronDown className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem>
+                              <Presentation className="h-4 w-4 mr-2" />
+                              生成PPT
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出Word
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出PDF
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出MD
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出HTML
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </div>
 
@@ -413,7 +463,8 @@ export function WorkPanel({
                           <div className="absolute -left-8 top-1 flex items-center gap-2">
                             <div className="h-8 w-1 rounded-full bg-emerald-500"></div>
                             <Avatar className="h-6 w-6">
-                              <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                              <AvatarImage src="/gdnt.jpg" />
+                              <AvatarFallback className="bg-emerald-600 text-white text-xs">古</AvatarFallback>
                             </Avatar>
                           </div>
                           <h2 className="mb-4 text-2xl font-bold text-slate-900">第一章：历史背景</h2>
@@ -438,7 +489,8 @@ export function WorkPanel({
                           <div className="absolute -left-8 top-1 flex items-center gap-2">
                             <div className="h-8 w-1 rounded-full bg-blue-500 animate-pulse"></div>
                             <Avatar className="h-6 w-6 ring-2 ring-blue-300 ring-offset-2">
-                              <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                              <AvatarImage src="/xd.jpg" />
+                              <AvatarFallback className="bg-blue-600 text-white text-xs">萧</AvatarFallback>
                             </Avatar>
                           </div>
                           <div className="absolute -right-12 top-0">
@@ -461,7 +513,8 @@ export function WorkPanel({
                           <div className="absolute -left-8 top-1 flex items-center gap-2">
                             <div className="h-8 w-1 rounded-full bg-slate-300"></div>
                             <Avatar className="h-6 w-6">
-                              <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                              <AvatarImage src="/ymqx.jpg" />
+                              <AvatarFallback className="bg-purple-600 text-white text-xs">一</AvatarFallback>
                             </Avatar>
                           </div>
                           <h2 className="mb-4 text-2xl font-bold text-slate-500">第三章：批判性分析与结论</h2>
@@ -499,23 +552,50 @@ export function WorkPanel({
               {scenario === "business" && (
                 <TabsContent value="dashboard" className="flex-1 overflow-hidden m-0">
                   <div className="flex h-full flex-col">
-                    <div className="border-b border-slate-200 bg-slate-50 px-6 py-3">
+                    <div className="border-b border-slate-200 px-6 py-3 bg-white">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="border-slate-400 text-black">
-                            <div className="mr-1 h-1.5 w-1.5 rounded-full bg-slate-900"></div>
-                            实时仪表板
+                          <Badge variant="outline" className="border-slate-400 text-black text-sm">
+                            <div className="mr-1 h-2 w-2 rounded-full bg-slate-900"></div>
+                            实时渲染
                           </Badge>
-                          <span className="text-xs text-slate-500">张三正在更新优势...</span>
+                          <span className="text-sm text-slate-500">最后更新 2分钟前</span>
                         </div>
-                        <Button
-                          size="sm"
-                          className="gap-2 text-white shadow-sm hover:shadow-md"
-                          style={{ backgroundColor: '#4895ff' }}
-                        >
-                          <Presentation className="h-4 w-4" />
-                          导出为商业PPT
-                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="sm"
+                              className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
+                              variant="ghost"
+                            >
+                              <Download className="h-5 w-5" />
+                              导出
+                              <ChevronDown className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem>
+                              <Presentation className="h-4 w-4 mr-2" />
+                              生成PPT
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出Word
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出PDF
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出MD
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出HTML
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </div>
 
@@ -528,7 +608,8 @@ export function WorkPanel({
                             <div className="absolute -left-4 top-4 flex items-center gap-2">
                               <div className="h-8 w-1 rounded-full animate-pulse" style={{ backgroundColor: '#4895ff' }}></div>
                               <Avatar className="h-6 w-6 ring-2" style={{ ringColor: '#e4edfc' }}>
-                                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                                <AvatarImage src="/gdnt.jpg" />
+                                <AvatarFallback className="bg-emerald-600 text-white text-xs">古</AvatarFallback>
                               </Avatar>
                             </div>
                             <div className="flex items-center gap-2 mb-4">
@@ -591,7 +672,8 @@ export function WorkPanel({
                             <div className="absolute -left-4 top-24 flex items-center gap-2">
                               <div className="h-6 w-1 rounded-full bg-blue-500"></div>
                               <Avatar className="h-6 w-6">
-                                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                                <AvatarImage src="/xd.jpg" />
+                                <AvatarFallback className="bg-blue-600 text-white text-xs">萧</AvatarFallback>
                               </Avatar>
                             </div>
                             <div className="flex items-center gap-2 mb-4">
@@ -623,7 +705,8 @@ export function WorkPanel({
                             <div className="absolute -left-4 top-16 flex items-center gap-2">
                               <div className="h-4 w-1 rounded-full bg-purple-500"></div>
                               <Avatar className="h-6 w-6">
-                                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                                <AvatarImage src="/ymqx.jpg" />
+                                <AvatarFallback className="bg-purple-600 text-white text-xs">一</AvatarFallback>
                               </Avatar>
                             </div>
                             <div className="flex items-center gap-2 mb-4">
@@ -744,14 +827,41 @@ export function WorkPanel({
                           </Badge>
                           <span className="text-sm text-slate-500">最后更新 2分钟前</span>
                         </div>
-                        <Button
-                          size="sm"
-                          className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
-                          variant="ghost"
-                        >
-                          <Presentation className="h-5 w-5" />
-                          生成PPT
-                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="sm"
+                              className="gap-2 text-black text-sm hover:bg-slate-100 bg-white"
+                              variant="ghost"
+                            >
+                              <Download className="h-5 w-5" />
+                              导出
+                              <ChevronDown className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem>
+                              <Presentation className="h-4 w-4 mr-2" />
+                              生成PPT
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出Word
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出PDF
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出MD
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <FileText className="h-4 w-4 mr-2" />
+                              导出HTML
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </div>
 

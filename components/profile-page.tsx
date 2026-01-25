@@ -7,6 +7,7 @@ import { Slider } from "@/components/ui/slider"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { Switch } from "@/components/ui/switch"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { Building2, MapPin, LinkIcon, Edit3, Star, Sparkles, User, GitFork, Code, FolderKanban, CheckSquare, Users, Check, TrendingUp, BarChart3, Trophy } from "lucide-react"
 import { useState } from "react"
 
@@ -576,9 +577,12 @@ export function ProfilePage() {
           <div className="space-y-4">
             {/* Avatar */}
             <div className="relative">
-              <div className="w-[260px] h-[260px] rounded-full bg-white border-2 flex items-center justify-center" style={{ borderColor: '#4895ff' }}>
-                <User className="w-32 h-32" style={{ color: '#4895ff' }} strokeWidth={1.5} />
-              </div>
+              <Avatar className="w-[260px] h-[260px] border-2" style={{ borderColor: '#4895ff' }}>
+                <AvatarImage src="/gdnt.jpg" className="object-cover" />
+                <AvatarFallback className="bg-white">
+                  <User className="w-32 h-32" style={{ color: '#4895ff' }} strokeWidth={1.5} />
+                </AvatarFallback>
+              </Avatar>
             </div>
 
           {/* Name & Handle */}

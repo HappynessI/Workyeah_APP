@@ -19,7 +19,10 @@ export default function LoginPage() {
   const [countdown, setCountdown] = useState(0)
 
   const handleLogin = () => {
-    router.push("/")
+    // 设置登录状态
+    localStorage.setItem("isLoggedIn", "true")
+    localStorage.setItem("userName", "古德奈特")
+    router.push("/workspace")
   }
 
   const handleSendCode = () => {

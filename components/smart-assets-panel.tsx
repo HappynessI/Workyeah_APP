@@ -4,7 +4,7 @@ import React from "react"
 
 import { useState, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   FileText,
   Folder,
@@ -369,7 +369,14 @@ export function SmartAssetsPanel({ scenario = "default" }: SmartAssetsPanelProps
                 >
                   {folder.icon === "avatar" ? (
                     <Avatar className="h-10 w-10">
-                      <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                      <AvatarImage src={
+                        folder.avatarInitials === "古" ? "/gdnt.jpg" :
+                        folder.avatarInitials === "萧" ? "/xd.jpg" :
+                        "/ymqx.jpg"
+                      } />
+                      <AvatarFallback className={`${folder.avatarColor} text-white`}>
+                        {folder.avatarInitials}
+                      </AvatarFallback>
                     </Avatar>
                   ) : (
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg" style={{ backgroundColor: '#e4edfc' }}>

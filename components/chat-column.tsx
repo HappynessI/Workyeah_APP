@@ -1,6 +1,6 @@
 "use client"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -133,7 +133,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
               {projectInfo.members.map((member, index) => (
                 <div key={index} className="flex items-center gap-3 rounded-lg p-2 hover:bg-slate-50">
                   <Avatar className="h-10 w-10">
-                    <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                    <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
@@ -201,7 +201,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/xd.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -225,7 +226,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/littleyeah.png" />
+                <AvatarFallback className="bg-blue-600 text-white">小</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -252,13 +254,15 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
                 </div>
               </div>
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/gdnt.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
             </div>
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/xd.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -277,7 +281,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/ymqx.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -301,7 +306,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/littleyeah.png" />
+                <AvatarFallback className="bg-blue-600 text-white">小</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -328,7 +334,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/xd.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -352,7 +359,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/littleyeah.png" />
+                <AvatarFallback className="bg-blue-600 text-white">小</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -379,13 +387,15 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
                 </div>
               </div>
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/gdnt.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
             </div>
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/ymqx.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -404,7 +414,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/ymqx.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -419,7 +430,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/littleyeah.png" />
+                <AvatarFallback className="bg-blue-600 text-white">小</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -437,7 +449,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/xd.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -499,7 +512,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/littleyeah.png" />
+                <AvatarFallback className="bg-blue-600 text-white">小</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -526,7 +540,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/xd.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -550,7 +565,8 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/littleyeah.png" />
+                <AvatarFallback className="bg-blue-600 text-white">小</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">
@@ -577,13 +593,15 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
                 </div>
               </div>
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/gdnt.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
             </div>
 
             <div className="flex gap-3">
               <Avatar className="h-10 w-10 flex-shrink-0">
-                <AvatarFallback className="bg-slate-300"></AvatarFallback>
+                <AvatarImage src="/ymqx.jpg" />
+                <AvatarFallback className="bg-blue-600 text-white">成</AvatarFallback>
               </Avatar>
               <div className="max-w-[70%]">
                 <div className="mb-1 flex items-baseline gap-2">

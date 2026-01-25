@@ -175,7 +175,7 @@ export function XiaoYeCopilot() {
                           <span className="font-bold text-xs mt-0.5" style={{ color: '#4895ff' }}>✓</span>
                           <div className="flex-1">
                             <p className="text-xs text-slate-600">
-                              <span className="font-semibold">张三（队长）</span> -
+                              <span className="font-semibold">Fine（队长）</span> -
                               <span style={{ color: '#4895ff' }}> 已完成</span>
                             </p>
                             <p className="text-xs text-slate-500 mt-0.5">「项目需求文档」和「评分标准」已上传</p>
@@ -186,7 +186,7 @@ export function XiaoYeCopilot() {
                           <span className="font-bold text-xs mt-0.5" style={{ color: '#4895ff' }}>✓</span>
                           <div className="flex-1">
                             <p className="text-xs text-slate-600">
-                              <span className="font-semibold">李四</span> -
+                              <span className="font-semibold">一墨乾行</span> -
                               <span style={{ color: '#4895ff' }}> 已完成</span>
                             </p>
                             <p className="text-xs text-slate-500 mt-0.5">「主要事件」初稿已提交，质量不错</p>
@@ -197,7 +197,7 @@ export function XiaoYeCopilot() {
                           <span className="text-amber-600 font-bold text-xs mt-0.5">⚠</span>
                           <div className="flex-1">
                             <p className="text-xs text-slate-600">
-                              <span className="font-semibold">王五</span> -
+                              <span className="font-semibold">萧祷</span> -
                               <span className="text-amber-600"> 进度延迟</span>
                             </p>
                             <p className="text-xs text-slate-500 mt-0.5">「历史影响」部分尚未开始</p>
@@ -219,7 +219,7 @@ export function XiaoYeCopilot() {
                       <div className="bg-amber-50 border border-amber-200 rounded-lg p-2.5 mt-3">
                         <p className="text-xs text-amber-800 leading-relaxed">
                           <span className="font-semibold">善意提醒：</span>
-                          你负责的「背景分析」部分明天下午5点截止，目前还没有相关文件上传。建议今晚完成初稿，可以参考李四的写作风格。需要我帮你生成大纲吗？
+                          你负责的「背景分析」部分明天下午5点截止，目前还没有相关文件上传。建议今晚完成初稿，可以参考一墨乾行的写作风格。需要我帮你生成大纲吗？
                         </p>
                       </div>
                     </div>
@@ -295,7 +295,7 @@ export function XiaoYeCopilot() {
                           </li>
                           <li className="flex items-start gap-1">
                             <span className="text-purple-400 mt-0.5">•</span>
-                            <span>李四已上传的「主要事件」初稿</span>
+                            <span>一墨乾行已上传的「主要事件」初稿</span>
                           </li>
                           <li className="flex items-start gap-1">
                             <span className="text-purple-400 mt-0.5">•</span>

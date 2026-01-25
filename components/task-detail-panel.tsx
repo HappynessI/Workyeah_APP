@@ -3,7 +3,8 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Calendar, Clock, User, Paperclip, MessageSquare, CheckCircle2, Circle, ArrowRight } from "lucide-react"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Calendar, Clock, User, Paperclip, MessageSquare, CheckCircle2, Circle, ArrowRight, FileText, File, FileSpreadsheet } from "lucide-react"
 import { userTasks, type TaskId } from "@/components/left-sidebar"
 
 // Extended task details
@@ -13,7 +14,7 @@ const taskDetails: Record<string, {
   dueDate: string
   attachments: string[]
   subtasks: { id: string; title: string; completed: boolean }[]
-  comments: { user: string; content: string; time: string }[]
+  comments: { user: string; content: string; time: string; avatar?: string }[]
 }> = {
   t1: {
     description: "根据产品需求文档，完成智慧养老App的高保真原型设计，包括首页、健康监测、用药提醒、紧急呼叫等核心功能模块的界面设计。",
@@ -28,8 +29,8 @@ const taskDetails: Record<string, {
       { id: "s5", title: "整合并导出原型文件", completed: false },
     ],
     comments: [
-      { user: "李明", content: "首页的布局建议参考竞品分析中的方案B", time: "2小时前" },
-      { user: "张华", content: "紧急呼叫按钮需要更醒目一些", time: "1小时前" },
+      { user: "萧祷", content: "首页的布局建议参考竞品分析中的方案B", time: "2小时前", avatar: "/xd.jpg" },
+      { user: "Fine", content: "紧急呼叫按钮需要更醒目一些", time: "1小时前", avatar: "/Fine.jpg" },
     ]
   },
   t2: {
@@ -179,14 +180,22 @@ export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {details.attachments.map((file, idx) => (
-                <div key={idx} className="flex items-center gap-3 p-2 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
-                  <div className="w-8 h-8 rounded flex items-center justify-center text-white text-xs font-medium" style={{ backgroundColor: '#336df4' }}>
-                    {file.split('.').pop()?.toUpperCase()}
+              {details.attachments.map((file, idx) => {
+                const ext = file.split('.').pop()?.toLowerCase()
+                const getFileIcon = () => {
+                  if (ext === 'docx' || ext === 'doc') return <FileText className="h-5 w-5 text-blue-600" />
+                  if (ext === 'pdf') return <File className="h-5 w-5 text-red-600" />
+                  if (ext === 'xlsx' || ext === 'xls') return <FileSpreadsheet className="h-5 w-5 text-green-600" />
+                  if (ext === 'sketch') return <File className="h-5 w-5 text-amber-600" />
+                  return <File className="h-5 w-5 text-slate-600" />
+                }
+                return (
+                  <div key={idx} className="flex items-center gap-3 p-2 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
+                    {getFileIcon()}
+                    <span className="text-base text-slate-700">{file}</span>
                   </div>
-                  <span className="text-base text-slate-700">{file}</span>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </CardContent>
         </Card>
@@ -205,9 +214,12 @@ export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
             <div className="space-y-4">
               {details.comments.map((comment, idx) => (
                 <div key={idx} className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-medium" style={{ backgroundColor: '#4895ff' }}>
-                    {comment.user.slice(0, 1)}
-                  </div>
+                  <Avatar className="h-8 w-8">
+                    {comment.avatar && <AvatarImage src={comment.avatar} />}
+                    <AvatarFallback className="text-white text-sm font-medium" style={{ backgroundColor: '#4895ff' }}>
+                      {comment.user.slice(0, 1)}
+                    </AvatarFallback>
+                  </Avatar>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-base font-medium text-slate-900">{comment.user}</span>

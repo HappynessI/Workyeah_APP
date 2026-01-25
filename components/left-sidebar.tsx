@@ -53,12 +53,22 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
+  const handleLogoClick = () => {
+    // 清除登录状态
+    localStorage.removeItem("isLoggedIn")
+    // 跳转到登录页面
+    router.push("/login")
+  }
+
   return (
     <div className="flex w-64 flex-col" style={{ backgroundColor: '#e0e6f7' }}>
       {/* Logo */}
-      <div className="flex h-16 items-center gap-3 px-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-300 shadow-sm">
-          {/* 圆形占位图案 - 用于放置图标 */}
+      <div 
+        className="flex h-16 items-center gap-3 px-4 cursor-pointer hover:bg-white/30 transition-colors"
+        onClick={handleLogoClick}
+      >
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm overflow-hidden">
+          <img src="/littleyeah.png" alt="WorkYeah" className="h-full w-full object-cover" />
         </div>
         <div>
           <h1 className="text-lg font-semibold text-slate-900">WorkYeah</h1>
@@ -263,7 +273,7 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
             className="transition-transform hover:scale-105"
           >
             <Avatar className="h-10 w-10 border-2 border-sky-300 cursor-pointer">
-              <AvatarImage src="/abstract-geometric-shapes.png" />
+              <AvatarImage src="/gdnt.jpg" />
               <AvatarFallback className="bg-emerald-600 text-sm text-white">JD</AvatarFallback>
             </Avatar>
           </button>
@@ -284,8 +294,8 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                   onClick={() => { setShowMenu(false) }}
                   className="flex w-full items-center gap-3 px-4 py-2 text-sm text-slate-700 hover:bg-slate-100"
                 >
-                  <FileText className="h-4 w-4" />
-                  <span>创建文档</span>
+                  <CheckSquare className="h-4 w-4" />
+                  <span>创建任务</span>
                 </button>
                 <button
                   onClick={() => { setShowMenu(false) }}
