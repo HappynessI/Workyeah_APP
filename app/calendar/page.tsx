@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { LeftSidebar } from "@/components/left-sidebar"
-import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Plus, X, ClipboardList, Sparkles, Lightbulb } from "lucide-react"
 import type { ProjectId } from "@/lib/project-types"
 import { initialProjects } from "@/lib/initial-projects"
 import { Button } from "@/components/ui/button"
@@ -207,6 +207,39 @@ export default function CalendarPage() {
                   )}
                 </button>
               ))}
+            </div>
+
+            {/* 小耶提醒 */}
+            <div className="mt-4 p-4 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-xl border border-blue-100">
+              <div className="flex items-start gap-3">
+                <img src="/littleyeah.png" alt="小耶" className="h-12 w-12 rounded-full object-cover ring-2 ring-blue-200" />
+                <div className="flex-1 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm font-semibold text-slate-800">小耶 · AI助手</p>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-600">智能分析</span>
+                  </div>
+                  <p className="text-sm text-slate-600">
+                    古德奈特，本月您共有 <span className="font-bold" style={{ color: '#4895ff' }}>{Object.entries(scheduleData).filter(([key]) => key.startsWith(`${year}-${String(month + 1).padStart(2, "0")}`)).reduce((sum, [, events]) => sum + events.length, 0)}</span> 个安排。
+                  </p>
+                  <div className="text-xs text-slate-500 space-y-1.5">
+                    {daySchedule.length > 0 ? (
+                      <p className="flex items-center gap-1.5">
+                        <ClipboardList className="h-3.5 w-3.5 text-blue-500 flex-shrink-0" />
+                        <span>今日有 <span className="text-amber-600 font-medium">{daySchedule.length}</span> 个任务待处理，建议优先关注上午的会议安排</span>
+                      </p>
+                    ) : (
+                      <p className="flex items-center gap-1.5">
+                        <Sparkles className="h-3.5 w-3.5 text-purple-500 flex-shrink-0" />
+                        <span>今日暂无安排，是进行代码审查或架构规划的好时机</span>
+                      </p>
+                    )}
+                    <p className="flex items-center gap-1.5">
+                      <Lightbulb className="h-3.5 w-3.5 text-amber-500 flex-shrink-0" />
+                      <span>作为全栈架构师，记得预留时间进行技术复盘和团队协调</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

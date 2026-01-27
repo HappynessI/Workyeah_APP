@@ -1,9 +1,11 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Sparkles, Clock, CheckCircle2, Circle, ArrowRight, Lightbulb, Zap, Target } from "lucide-react"
+import { Input } from "@/components/ui/input"
+import { Sparkles, Clock, CheckCircle2, Circle, ArrowRight, Lightbulb, Zap, Target, X, Plus, Trash2, GripVertical, Edit3 } from "lucide-react"
 import { userTasks, type TaskId } from "@/components/left-sidebar"
 
 // XiaoYe's AI task breakdown suggestions
@@ -88,12 +90,64 @@ interface XiaoYeTaskBreakdownProps {
 }
 
 export function XiaoYeTaskBreakdown({ taskId }: XiaoYeTaskBreakdownProps) {
+  const [isAdjustModalOpen, setIsAdjustModalOpen] = useState(false)
+  const [customSteps, setCustomSteps] = useState<Record<string, { id: string; title: string; duration: string; tips: string }[]>>({})
+  const [editingSteps, setEditingSteps] = useState<{ id: string; title: string; duration: string; tips: string }[]>([])
+
+  useEffect(() => {
+    if (taskId && taskBreakdowns[taskId] && !customSteps[taskId]) {
+      setCustomSteps(prev => ({
+        ...prev,
+        [taskId]: [...taskBreakdowns[taskId].steps]
+      }))
+    }
+  }, [taskId])
+
   if (!taskId) return null
 
   const task = userTasks.find(t => t.id === taskId)
   const breakdown = taskBreakdowns[taskId]
 
   if (!task || !breakdown) return null
+
+  const currentSteps = customSteps[taskId] || breakdown.steps
+
+  const openAdjustModal = () => {
+    setEditingSteps([...currentSteps])
+    setIsAdjustModalOpen(true)
+  }
+
+  const handleStepChange = (index: number, field: string, value: string) => {
+    setEditingSteps(prev => prev.map((step, i) => 
+      i === index ? { ...step, [field]: value } : step
+    ))
+  }
+
+  const addStep = () => {
+    const newId = `new-${Date.now()}`
+    setEditingSteps(prev => [...prev, { id: newId, title: "", duration: "0.5小时", tips: "" }])
+  }
+
+  const removeStep = (index: number) => {
+    setEditingSteps(prev => prev.filter((_, i) => i !== index))
+  }
+
+  const saveChanges = () => {
+    setCustomSteps(prev => ({
+      ...prev,
+      [taskId]: editingSteps.filter(step => step.title.trim() !== "")
+    }))
+    setIsAdjustModalOpen(false)
+  }
+
+  const calculateTotalTime = (steps: { duration: string }[]) => {
+    let total = 0
+    steps.forEach(step => {
+      const match = step.duration.match(/(\d+\.?\d*)/)
+      if (match) total += parseFloat(match[1])
+    })
+    return total % 1 === 0 ? `${total}小时` : `${total.toFixed(1)}小时`
+  }
 
   return (
     <div className="flex flex-col h-full p-6 overflow-y-auto">
@@ -125,7 +179,7 @@ export function XiaoYeTaskBreakdown({ taskId }: XiaoYeTaskBreakdownProps) {
           <span className="text-base text-slate-600">预计总耗时</span>
         </div>
         <Badge className="text-white text-lg px-4 py-1" style={{ backgroundColor: '#4895ff' }}>
-          {breakdown.estimatedTime}
+          {calculateTotalTime(currentSteps)}
         </Badge>
       </div>
 
@@ -139,7 +193,7 @@ export function XiaoYeTaskBreakdown({ taskId }: XiaoYeTaskBreakdownProps) {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {breakdown.steps.map((step, index) => (
+            {currentSteps.map((step, index) => (
               <div key={step.id} className="flex gap-4 p-3 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors">
                 <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: '#4895ff' }}>
                   {index + 1}
@@ -191,10 +245,106 @@ export function XiaoYeTaskBreakdown({ taskId }: XiaoYeTaskBreakdownProps) {
           variant="outline" 
           className="flex-1 bg-transparent"
           style={{ borderColor: '#4895ff', color: '#4895ff' }}
+          onClick={openAdjustModal}
         >
           调整拆解方案
         </Button>
       </div>
+
+      {/* Adjust Modal */}
+      {isAdjustModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4 max-h-[85vh] flex flex-col animate-fadeInUp">
+            <div className="flex items-center justify-between p-6 border-b border-slate-200">
+              <div className="flex items-center gap-3">
+                <Edit3 className="h-5 w-5" style={{ color: '#4895ff' }} />
+                <h3 className="text-xl font-semibold text-slate-900">调整拆解方案</h3>
+              </div>
+              <button
+                onClick={() => setIsAdjustModalOpen(false)}
+                className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
+              >
+                <X className="h-5 w-5 text-slate-500" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6">
+              <div className="space-y-4">
+                {editingSteps.map((step, index) => (
+                  <div key={step.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                    <div className="flex items-start gap-3">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold mt-1" style={{ backgroundColor: '#4895ff' }}>
+                        {index + 1}
+                      </div>
+                      <div className="flex-1 space-y-3">
+                        <div className="flex gap-3">
+                          <Input
+                            value={step.title}
+                            onChange={(e) => handleStepChange(index, 'title', e.target.value)}
+                            placeholder="步骤标题"
+                            className="flex-1 h-10 rounded-lg border-slate-200"
+                          />
+                          <Input
+                            value={step.duration}
+                            onChange={(e) => handleStepChange(index, 'duration', e.target.value)}
+                            placeholder="耗时"
+                            className="w-24 h-10 rounded-lg border-slate-200"
+                          />
+                        </div>
+                        <Input
+                          value={step.tips}
+                          onChange={(e) => handleStepChange(index, 'tips', e.target.value)}
+                          placeholder="小提示（可选）"
+                          className="h-10 rounded-lg border-slate-200"
+                        />
+                      </div>
+                      <button
+                        onClick={() => removeStep(index)}
+                        className="p-2 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-500 transition-colors"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+
+                <button
+                  onClick={addStep}
+                  className="w-full p-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-blue-400 hover:bg-blue-50 transition-colors flex items-center justify-center gap-2 text-slate-500 hover:text-blue-600"
+                >
+                  <Plus className="h-5 w-5" />
+                  <span className="text-base font-medium">添加步骤</span>
+                </button>
+              </div>
+
+              <div className="mt-6 p-4 bg-blue-50 rounded-xl">
+                <div className="flex items-center gap-2 text-sm">
+                  <Clock className="h-4 w-4" style={{ color: '#4895ff' }} />
+                  <span className="text-slate-600">调整后总耗时：</span>
+                  <span className="font-bold" style={{ color: '#4895ff' }}>{calculateTotalTime(editingSteps)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3 p-6 border-t border-slate-200">
+              <Button
+                variant="outline"
+                onClick={() => setIsAdjustModalOpen(false)}
+                className="flex-1 h-12 rounded-xl border-slate-200 hover:bg-slate-50"
+              >
+                取消
+              </Button>
+              <Button
+                onClick={saveChanges}
+                className="flex-1 h-12 rounded-xl text-white"
+                style={{ backgroundColor: '#4895ff' }}
+              >
+                保存方案
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

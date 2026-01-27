@@ -1,0 +1,289 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  phone         String?   @unique
+  password      String
+  name          String
+  username      String    @unique
+  avatar        String?
+  bio           String?
+  company       String?
+  location      String?
+  website       String?
+  aiPersona     String?   @default("普通用户")
+  role          String    @default("USER")
+  status        String    @default("ACTIVE")
+  subscription  String    @default("HOBBY")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastActiveAt  DateTime  @default(now())
+
+  projects      ProjectMember[]
+  ownedProjects Project[]    @relation("ProjectOwner")
+  teams         TeamMember[]
+  ownedTeams    Team[]       @relation("TeamOwner")
+  workflows     SavedWorkflow[]
+  recruitments  Recruitment[]
+  comments      Comment[]
+  favorites     Favorite[]
+  orders        Order[]
+  aiSettings    AISettings?
+  abilityScores AbilityScore[]
+
+  @@map("users")
+}
+
+model AISettings {
+  id                 String  @id @default(cuid())
+  userId             String  @unique
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  model              String  @default("xiaoye-v1")
+  temperature        Float   @default(0.7)
+  docFormat          String  @default("docx")
+  systemInstructions String?
+  googleSearch       Boolean @default(true)
+  codeExecution      Boolean @default(false)
+  functionCalling    Boolean @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("ai_settings")
+}
+
+model AbilityScore {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  String
+  score     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, category])
+  @@map("ability_scores")
+}
+
+model Team {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  ownerId     String
+  owner       User     @relation("TeamOwner", fields: [ownerId], references: [id])
+  memberQuota Int      @default(10)
+  projectQuota Int     @default(20)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  members     TeamMember[]
+  projects    Project[]
+
+  @@map("teams")
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String   @default("MEMBER")
+  joinedAt  DateTime @default(now())
+
+  @@unique([teamId, userId])
+  @@map("team_members")
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  type         String
+  status       String   @default("IN_PROGRESS")
+  ownerId      String
+  owner        User     @relation("ProjectOwner", fields: [ownerId], references: [id])
+  teamId       String?
+  team         Team?    @relation(fields: [teamId], references: [id])
+  lastModified DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  members      ProjectMember[]
+  workflow     Workflow?
+  savedWorkflows SavedWorkflow[]
+
+  @@map("projects")
+}
+
+model ProjectMember {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String   @default("MEMBER")
+  joinedAt  DateTime @default(now())
+
+  @@unique([projectId, userId])
+  @@map("project_members")
+}
+
+model Workflow {
+  id        String   @id @default(cuid())
+  projectId String   @unique
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  nodes     WorkflowNode[]
+  edges     WorkflowEdge[]
+
+  @@map("workflows")
+}
+
+model WorkflowNode {
+  id          String   @id @default(cuid())
+  workflowId  String
+  workflow    Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  nodeId      String
+  type        String
+  label       String
+  assignee    String?
+  status      String?
+  deadline    String?
+  x           Float
+  y           Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([workflowId, nodeId])
+  @@map("workflow_nodes")
+}
+
+model WorkflowEdge {
+  id           String   @id @default(cuid())
+  workflowId   String
+  workflow     Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  edgeId       String
+  source       String
+  target       String
+  sourceHandle String?
+  targetHandle String?
+  createdAt    DateTime @default(now())
+
+  @@unique([workflowId, edgeId])
+  @@map("workflow_edges")
+}
+
+model SavedWorkflow {
+  id          String   @id @default(cuid())
+  name        String
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workflowData String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("saved_workflows")
+}
+
+model Recruitment {
+  id                  String   @id @default(cuid())
+  title               String
+  projectName         String
+  description         String
+  detailedDescription String?
+  category            String
+  tags                String
+  location            String
+  salary              String
+  type                String
+  authorId            String
+  author              User     @relation(fields: [authorId], references: [id])
+  applicants          Int      @default(0)
+  status              String   @default("ACTIVE")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  comments            Comment[]
+  favorites           Favorite[]
+
+  @@map("recruitments")
+}
+
+model Comment {
+  id            String   @id @default(cuid())
+  content       String
+  authorId      String
+  author        User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  recruitmentId String?
+  recruitment   Recruitment? @relation(fields: [recruitmentId], references: [id], onDelete: Cascade)
+  parentId      String?
+  parent        Comment? @relation("CommentReplies", fields: [parentId], references: [id])
+  replies       Comment[] @relation("CommentReplies")
+  likes         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("comments")
+}
+
+model Favorite {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recruitmentId String?
+  recruitment   Recruitment? @relation(fields: [recruitmentId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+
+  @@unique([userId, recruitmentId])
+  @@map("favorites")
+}
+
+model Order {
+  id          String   @id @default(cuid())
+  orderId     String   @unique
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  plan        String
+  amount      Float
+  status      String
+  payMethod   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("orders")
+}
+
+model SystemConfig {
+  id              String   @id @default(cuid())
+  key             String   @unique
+  value           String
+  description     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("system_configs")
+}
+
+model AdminLog {
+  id        String   @id @default(cuid())
+  adminId   String
+  action    String
+  target    String
+  ip        String?
+  details   String?
+  createdAt DateTime @default(now())
+
+  @@map("admin_logs")
+}

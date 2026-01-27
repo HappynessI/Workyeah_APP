@@ -90,7 +90,7 @@ export function ChatColumn({ scenario }: { scenario: Scenario }) {
   
   // Initialize group name from project info
   useEffect(() => {
-    setGroupName(projectInfo.name)
+      setGroupName(projectInfo.name)
   }, [projectInfo.name])
 
   const handleSendMessage = () => {

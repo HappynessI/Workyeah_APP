@@ -292,7 +292,10 @@ export default function RecruitmentCenterPage() {
         <div className="flex-1 rounded-2xl bg-white shadow-sm overflow-hidden overflow-y-auto">
           {/* Header */}
           <div className="border-b border-gray-200 bg-white p-6">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">招募中心</h1>
+            <div className="flex items-center gap-3 mb-4">
+              <img src="/recruitment.png" alt="招募中心" className="h-14 w-14 rounded-md object-cover" />
+              <h1 className="text-3xl font-bold text-gray-900">招募中心</h1>
+            </div>
 
             {/* Search and Sort */}
             <div className="flex gap-3">

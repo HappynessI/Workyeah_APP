@@ -1,14 +1,15 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Calendar, Clock, User, Paperclip, MessageSquare, CheckCircle2, Circle, ArrowRight, FileText, File, FileSpreadsheet } from "lucide-react"
+import { Calendar, Clock, User, Paperclip, MessageSquare, CheckCircle2, Circle, ArrowRight, FileText, File, FileSpreadsheet, ChevronLeft } from "lucide-react"
 import { userTasks, type TaskId } from "@/components/left-sidebar"
 
 // Extended task details
-const taskDetails: Record<string, {
+const initialTaskDetails: Record<string, {
   description: string
   assignee: string
   dueDate: string
@@ -75,24 +76,55 @@ const taskDetails: Record<string, {
 
 interface TaskDetailPanelProps {
   taskId: TaskId
+  onBack?: () => void
 }
 
-export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
+export function TaskDetailPanel({ taskId, onBack }: TaskDetailPanelProps) {
+  const [subtasksState, setSubtasksState] = useState<Record<string, { id: string; title: string; completed: boolean }[]>>({})
+
+  useEffect(() => {
+    if (taskId && initialTaskDetails[taskId] && !subtasksState[taskId]) {
+      setSubtasksState(prev => ({
+        ...prev,
+        [taskId]: [...initialTaskDetails[taskId].subtasks]
+      }))
+    }
+  }, [taskId])
+
   if (!taskId) return null
 
   const task = userTasks.find(t => t.id === taskId)
-  const details = taskDetails[taskId]
+  const details = initialTaskDetails[taskId]
 
   if (!task || !details) return null
 
-  const completedSubtasks = details.subtasks.filter(s => s.completed).length
-  const totalSubtasks = details.subtasks.length
+  const currentSubtasks = subtasksState[taskId] || details.subtasks
+  const completedSubtasks = currentSubtasks.filter(s => s.completed).length
+  const totalSubtasks = currentSubtasks.length
   const progress = Math.round((completedSubtasks / totalSubtasks) * 100)
+
+  const toggleSubtask = (subtaskId: string) => {
+    setSubtasksState(prev => ({
+      ...prev,
+      [taskId]: (prev[taskId] || details.subtasks).map(s => 
+        s.id === subtaskId ? { ...s, completed: !s.completed } : s
+      )
+    }))
+  }
 
   return (
     <div className="flex flex-col h-full p-6 overflow-y-auto">
-      {/* Task Header */}
+      {/* Back Button & Task Header */}
       <div className="mb-6">
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1 text-slate-500 hover:text-slate-900 mb-4 transition-colors"
+          >
+            <ChevronLeft className="h-5 w-5" />
+            <span className="text-base">返回工作台</span>
+          </button>
+        )}
         <div className="flex items-center gap-3 mb-3">
           <Badge className="text-white" style={{ backgroundColor: '#336df4' }}>
             {task.project}
@@ -155,14 +187,18 @@ export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {details.subtasks.map((subtask) => (
-              <div key={subtask.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors">
+            {currentSubtasks.map((subtask) => (
+              <div 
+                key={subtask.id} 
+                className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
+                onClick={() => toggleSubtask(subtask.id)}
+              >
                 {subtask.completed ? (
-                  <CheckCircle2 className="h-5 w-5 text-green-500" />
+                  <CheckCircle2 className="h-5 w-5 text-green-500 transition-colors" />
                 ) : (
-                  <Circle className="h-5 w-5 text-slate-300" />
+                  <Circle className="h-5 w-5 text-slate-300 hover:text-slate-400 transition-colors" />
                 )}
-                <span className={`text-base ${subtask.completed ? 'text-slate-400 line-through' : 'text-slate-700'}`}>
+                <span className={`text-base transition-all ${subtask.completed ? 'text-slate-400 line-through' : 'text-slate-700'}`}>
                   {subtask.title}
                 </span>
               </div>

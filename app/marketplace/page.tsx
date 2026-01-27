@@ -40,7 +40,7 @@ export default function MarketplacePage() {
           ? "学术研究工作流，包含史料搜集、学术回顾、观点提炼和报告生成。"
           : "商业分析工作流，包含竞品分析、数据清洗、可视化和商业计划书撰写。",
     author: "@WorkYeah官方",
-    authorAvatar: "WY",
+    authorAvatar: "/littleyeah.png",
     category: project.type === "IT开发" ? "软件开发" : project.type === "人文报告" ? "学术研究" : "市场营销",
     tags:
       project.type === "IT开发"
@@ -181,7 +181,10 @@ export default function MarketplacePage() {
         <div className="flex-1 rounded-2xl bg-white shadow-sm overflow-hidden overflow-y-auto">
           {/* Header */}
           <div className="border-b border-gray-200 bg-white p-6">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">工作流集市</h1>
+            <div className="flex items-center gap-3 mb-4">
+              <img src="/module.png" alt="工作流集市" className="h-14 w-14 rounded-md object-cover" />
+              <h1 className="text-3xl font-bold text-gray-900">工作流集市</h1>
+            </div>
 
             {/* Search and Sort */}
             <div className="flex gap-3">
@@ -246,9 +249,7 @@ export default function MarketplacePage() {
 
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-700">
-                          {template.authorAvatar}
-                        </div>
+                        <img src={template.authorAvatar} alt={template.author} className="h-7 w-7 rounded-full object-cover" />
                         <span className="text-sm text-gray-600">{template.author}</span>
                       </div>
                       <div className="flex items-center gap-2">

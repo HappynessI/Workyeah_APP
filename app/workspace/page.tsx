@@ -126,7 +126,7 @@ export default function WorkspaceApp() {
       {activeTaskId ? (
         <div className="flex flex-1 gap-2 p-2">
           <div className="flex-1 rounded-2xl bg-white shadow-sm overflow-hidden">
-            <TaskDetailPanel taskId={activeTaskId} />
+            <TaskDetailPanel taskId={activeTaskId} onBack={() => setActiveTaskId(null)} />
           </div>
           <div className="w-[500px] rounded-2xl bg-white shadow-sm overflow-hidden">
             <XiaoYeTaskBreakdown taskId={activeTaskId} />

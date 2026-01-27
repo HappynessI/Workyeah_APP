@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Smartphone, QrCode, Mail, Lock, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react"
+import { Smartphone, QrCode, Mail, Lock, Eye, EyeOff, ArrowRight, CheckCircle2, Loader2 } from "lucide-react"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -17,16 +17,27 @@ export default function LoginPage() {
   const [agreedTerms, setAgreedTerms] = useState(false)
   const [codeSent, setCodeSent] = useState(false)
   const [countdown, setCountdown] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleLogin = () => {
-    // 设置登录状态
-    localStorage.setItem("isLoggedIn", "true")
-    localStorage.setItem("userName", "古德奈特")
-    router.push("/workspace")
+    setIsLoading(true)
+    setTimeout(() => {
+      if (phone === "1" && verifyCode === "1") {
+        localStorage.setItem("isLoggedIn", "true")
+        localStorage.setItem("userName", "Fine")
+        localStorage.setItem("isAdmin", "true")
+        router.push("/admin")
+      } else {
+        localStorage.setItem("isLoggedIn", "true")
+        localStorage.setItem("userName", "古德奈特")
+        localStorage.setItem("isAdmin", "false")
+        router.push("/workspace")
+      }
+    }, 1500)
   }
 
   const handleSendCode = () => {
-    if (phone.length >= 11) {
+    if (phone.length >= 11 || phone === "1") {
       setCodeSent(true)
       setCountdown(60)
       const timer = setInterval(() => {
@@ -175,11 +186,21 @@ export default function LoginPage() {
                 </div>
                 <Button 
                   onClick={handleLogin}
+                  disabled={isLoading}
                   className="w-full h-12 text-base font-medium text-white rounded-xl"
                   style={{ backgroundColor: '#336df4' }}
                 >
-                  登录
-                  <ArrowRight className="h-5 w-5 ml-2" />
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+                      登录中...
+                    </>
+                  ) : (
+                    <>
+                      登录
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </>
+                  )}
                 </Button>
               </TabsContent>
 
@@ -212,7 +233,7 @@ export default function LoginPage() {
                     <Button
                       variant="outline"
                       onClick={handleSendCode}
-                      disabled={countdown > 0 || phone.length < 11}
+                      disabled={countdown > 0 || (phone.length < 11 && phone !== "1")}
                       className="h-12 px-4 rounded-xl border-slate-200 hover:bg-slate-50"
                     >
                       {countdown > 0 ? `${countdown}s` : "获取验证码"}
@@ -222,11 +243,21 @@ export default function LoginPage() {
 
                 <Button 
                   onClick={handleLogin}
+                  disabled={isLoading}
                   className="w-full h-12 text-base font-medium text-white rounded-xl mt-4"
                   style={{ backgroundColor: '#336df4' }}
                 >
-                  登录
-                  <ArrowRight className="h-5 w-5 ml-2" />
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+                      登录中...
+                    </>
+                  ) : (
+                    <>
+                      登录
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </>
+                  )}
                 </Button>
               </TabsContent>
 
@@ -285,11 +316,21 @@ export default function LoginPage() {
 
                 <Button 
                   onClick={handleLogin}
+                  disabled={isLoading}
                   className="w-full h-12 text-base font-medium text-white rounded-xl mt-2"
                   style={{ backgroundColor: '#336df4' }}
                 >
-                  登录
-                  <ArrowRight className="h-5 w-5 ml-2" />
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+                      登录中...
+                    </>
+                  ) : (
+                    <>
+                      登录
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </>
+                  )}
                 </Button>
               </TabsContent>
             </Tabs>
@@ -331,7 +372,11 @@ export default function LoginPage() {
             {/* Sign Up Link */}
             <p className="text-center text-sm text-slate-500 mt-6">
               还没有账号？
-              <button className="font-medium ml-1" style={{ color: '#336df4' }}>
+              <button 
+                onClick={() => router.push("/register")}
+                className="font-medium ml-1" 
+                style={{ color: '#336df4' }}
+              >
                 立即注册
               </button>
             </p>

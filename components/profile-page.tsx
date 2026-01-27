@@ -323,57 +323,70 @@ const subscriptionPlans = [
     subtitle: "适合个人尝鲜与轻量级探索",
     price: "Free",
     priceUnit: "",
+    badge: "",
     features: [
-      "小Yeah（仅部分开源经济模型）",
-      "子集项目上限 5个",
-      "附件上限 30个/项目",
+      "小耶 AI 助手（基础模型）",
+      "项目上限 5 个",
+      "附件上限 30 个/项目",
       "单附件大小上限 80MB",
-      "团队成员上限 3人",
+      "团队成员上限 3 人",
+      "社区支持",
     ],
     highlight: false,
+    isCurrent: true,
   },
   {
     name: "Pro",
     subtitle: "解锁核心生产力，适合团队",
     price: "¥22",
     priceUnit: "/月/人",
+    badge: "",
     includesText: "包含 Hobby 所有功能，以及：",
     features: [
       "专属 Agent 工作流开发者模式",
       "解锁最新 Agent 模型",
-      "子集项目数量 无限制",
-      "附件上限 300个/项目",
-      "团队成员上限 8人",
+      "项目数量 无限制",
+      "附件上限 300 个/项目",
+      "团队成员上限 8 人",
+      "邮件支持",
     ],
     highlight: false,
+    isCurrent: false,
   },
   {
     name: "Pro+",
     subtitle: "为追求极致速度的专家打造",
     price: "¥98",
     priceUnit: "/月/人",
+    badge: "最受欢迎",
     includesText: "包含 Pro 所有功能，以及：",
     features: [
       "优先生成队列（无需排队）",
       "解锁高级团队模板",
       "Beta 功能抢先体验权",
       "更长的上下文记忆窗口",
+      "优先技术支持",
     ],
     highlight: true,
+    isCurrent: false,
   },
   {
     name: "Premium",
     subtitle: "从容应对企业级挑战",
     price: "¥486",
     priceUnit: "/月/人",
+    badge: "企业首选",
     includesText: "包含 Pro+ 所有功能，以及：",
     features: [
-      "Agent集成全球顶尖SOTA 模型",
+      "Agent 集成全球顶尖 SOTA 模型",
       "附件数量 无限制",
       "单附件大小上限 2GB",
-      "团队成员上限 20人",
+      "团队成员上限 20 人",
+      "专属客户经理",
+      "SLA 服务保障",
     ],
     highlight: false,
+    isCurrent: false,
   },
 ]
 
@@ -672,7 +685,7 @@ export function ProfilePage() {
   const [googleSearch, setGoogleSearch] = useState(true)
   const [codeExecution, setCodeExecution] = useState(false)
   const [functionCalling, setFunctionCalling] = useState(false)
-  
+
   // 雷达图数据和问卷相关状态
   const [radarData, setRadarData] = useState([
     { label: "代码能力", value: 85, max: 100 },
@@ -1222,60 +1235,100 @@ export function ProfilePage() {
 
             {/* Subscription Tab Content */}
             {activeTab === "subscription" && (
-              <div>
-                <h2 className="text-xl font-semibold text-slate-900 mb-6">选择您的订阅计划</h2>
+              <div className="space-y-8">
+                {/* Header */}
+                <div className="text-center max-w-2xl mx-auto">
+                  <h2 className="text-2xl font-bold text-slate-900 mb-3">选择适合您的订阅计划</h2>
+                  <p className="text-slate-500">解锁更强大的 AI 能力，提升团队协作效率</p>
+                </div>
+
+                {/* Plans Grid */}
                 <div className="grid grid-cols-4 gap-5">
                   {subscriptionPlans.map((plan, index) => (
                     <Card 
                       key={index} 
-                      className={`border-2 transition-all hover:shadow-lg flex flex-col ${plan.highlight ? 'border-[#4895ff] shadow-lg' : 'border-slate-200'}`}
+                      className={`border-2 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col relative ${plan.highlight ? 'border-[#4895ff] shadow-lg' : 'border-slate-200'}`}
                       style={{ 
                         background: plan.highlight 
                           ? 'linear-gradient(to bottom, #e4edfc, #f8fafc)' 
-                          : 'linear-gradient(to bottom, #f1f5f9, #ffffff)',
+                          : 'linear-gradient(to bottom, #f8fafc, #ffffff)',
                         minWidth: '220px'
                       }}
                     >
+                      {/* Badge */}
+                      {plan.badge && (
+                        <div 
+                          className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-semibold text-white"
+                          style={{ backgroundColor: plan.highlight ? '#4895ff' : '#10b981' }}
+                        >
+                          {plan.badge}
+                        </div>
+                      )}
+                      
                       <CardContent className="p-5 flex flex-col flex-1">
                         {/* Plan Name */}
                         <h3 className="text-2xl font-bold text-slate-900">{plan.name}</h3>
-                        <p className="text-sm text-[#4895ff] mt-1 mb-3 line-clamp-1">{plan.subtitle}</p>
+                        <p className="text-sm text-slate-500 mt-1 mb-4 line-clamp-2">{plan.subtitle}</p>
                         
                         {/* Price */}
-                        <div className="mb-3">
-                          <span className="text-3xl font-bold text-slate-900">{plan.price}</span>
-                          <span className="text-sm text-slate-500">{plan.priceUnit}</span>
+                        <div className="mb-4 pb-4 border-b border-slate-200">
+                          <span className="text-4xl font-bold text-slate-900">{plan.price}</span>
+                          <span className="text-sm text-slate-500 ml-1">{plan.priceUnit}</span>
                         </div>
                         
                         {/* Includes Text */}
                         {plan.includesText && (
-                          <p className="text-sm text-slate-700 mb-3 font-medium">{plan.includesText}</p>
+                          <p className="text-sm text-slate-600 mb-3 font-medium">{plan.includesText}</p>
                         )}
                         
                         {/* Features List */}
-                        <ul className="space-y-2 flex-1">
+                        <ul className="space-y-2.5 flex-1">
                           {plan.features.map((feature, fIndex) => (
                             <li key={fIndex} className="flex items-start gap-2">
-                              <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#4895ff' }} />
+                              <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: plan.highlight ? '#4895ff' : '#10b981' }} />
                               <span className="text-sm text-slate-700 leading-snug">{feature}</span>
                             </li>
                           ))}
                         </ul>
                         
-                        {/* Subscribe Button - Fixed at bottom */}
+                        {/* Subscribe Button */}
                         <Button 
-                          className="w-full text-base py-2 h-10 mt-4"
+                          className={`w-full text-base py-2 h-11 mt-5 font-medium transition-all ${plan.isCurrent ? 'cursor-default' : 'hover:opacity-90'}`}
                           style={{ 
-                            backgroundColor: plan.highlight ? '#4895ff' : 'transparent',
-                            color: plan.highlight ? 'white' : '#4895ff',
-                            border: plan.highlight ? 'none' : '2px solid #4895ff'
+                            backgroundColor: plan.isCurrent ? '#e2e8f0' : (plan.highlight ? '#4895ff' : 'transparent'),
+                            color: plan.isCurrent ? '#64748b' : (plan.highlight ? 'white' : '#4895ff'),
+                            border: plan.isCurrent ? 'none' : (plan.highlight ? 'none' : '2px solid #4895ff')
                           }}
+                          disabled={plan.isCurrent}
                         >
-                          {plan.price === "Free" ? "当前计划" : "升级订阅"}
+                          {plan.isCurrent ? "当前计划" : "升级订阅"}
                         </Button>
                       </CardContent>
                     </Card>
                   ))}
+                </div>
+
+                {/* FAQ Section */}
+                <div className="mt-10 p-6 bg-slate-50 rounded-2xl">
+                  <h3 className="text-lg font-semibold text-slate-900 mb-4">常见问题</h3>
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-medium text-slate-900 mb-2">如何升级订阅？</h4>
+                      <p className="text-sm text-slate-600">点击您想要的计划的"升级订阅"按钮，按照提示完成支付即可立即生效。</p>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-slate-900 mb-2">可以随时取消吗？</h4>
+                      <p className="text-sm text-slate-600">是的，您可以随时取消订阅。取消后，您仍可使用当前计划直到订阅期结束。</p>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-slate-900 mb-2">支持哪些支付方式？</h4>
+                      <p className="text-sm text-slate-600">支持微信支付、支付宝、银行卡等多种支付方式，企业用户还可申请对公转账。</p>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-slate-900 mb-2">团队版有优惠吗？</h4>
+                      <p className="text-sm text-slate-600">5人以上团队可享9折优惠，20人以上可联系我们获取专属企业报价。</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}

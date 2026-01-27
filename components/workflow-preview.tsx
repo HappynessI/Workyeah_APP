@@ -63,6 +63,14 @@ export function WorkflowPreview({ nodes, edges, scale = 0.5 }: WorkflowPreviewPr
     return "#3b82f6" // default blue
   }
 
+  const getAvatarPath = (name?: string) => {
+    if (!name) return null
+    if (name.includes("古德奈特")) return "/gdnt.jpg"
+    if (name.includes("萧祷")) return "/xd.jpg"
+    if (name.includes("一墨乾行")) return "/ymqx.jpg"
+    return null
+  }
+
   return (
     <svg
       viewBox={`${minX - 100} ${minY - 60} ${maxX - minX + 200} ${maxY - minY + 120}`}
@@ -112,6 +120,11 @@ export function WorkflowPreview({ nodes, edges, scale = 0.5 }: WorkflowPreviewPr
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+        {nodes.map((node) => (
+          <clipPath key={`clip-${node.id}`} id={`avatar-clip-${node.id}`}>
+            <circle cx={node.x + 24} cy={node.y + 52} r="14" />
+          </clipPath>
+        ))}
       </defs>
 
       {nodes.map((node) => {
@@ -138,18 +151,35 @@ export function WorkflowPreview({ nodes, edges, scale = 0.5 }: WorkflowPreviewPr
             {/* 负责人头像和信息 */}
             {node.assignee && (
               <g>
-                <circle cx={node.x + 24} cy={node.y + 52} r="14" fill={getAvatarColor(node.assignee)} />
-                <text
-                  x={node.x + 24}
-                  y={node.y + 52}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fontSize="11"
-                  fill="#ffffff"
-                  fontWeight="600"
-                >
-                  {getInitials(node.assignee)}
-                </text>
+                {getAvatarPath(node.assignee) ? (
+                  <>
+                    <circle cx={node.x + 24} cy={node.y + 52} r="14" fill={getAvatarColor(node.assignee)} />
+                    <image
+                      href={getAvatarPath(node.assignee)!}
+                      x={node.x + 10}
+                      y={node.y + 38}
+                      width="28"
+                      height="28"
+                      clipPath={`url(#avatar-clip-${node.id})`}
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <circle cx={node.x + 24} cy={node.y + 52} r="14" fill={getAvatarColor(node.assignee)} />
+                    <text
+                      x={node.x + 24}
+                      y={node.y + 52}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fontSize="11"
+                      fill="#ffffff"
+                      fontWeight="600"
+                    >
+                      {getInitials(node.assignee)}
+                    </text>
+                  </>
+                )}
                 <text x={node.x + 44} y={node.y + 54} fontSize="11" fill="#6b7280">
                   {node.assignee}
                 </text>

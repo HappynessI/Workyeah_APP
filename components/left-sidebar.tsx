@@ -339,11 +339,6 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                         {task.project} · {task.dueDate}
                       </p>
                     </div>
-                    {task.messageCount > 0 && (
-                      <div className="flex h-5 w-5 items-center justify-center rounded-full bg-red-500 shadow-md">
-                        <span className="text-xs font-medium text-white">{task.messageCount}</span>
-                      </div>
-                    )}
                   </button>
                 )
               })}
@@ -429,12 +424,7 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                   isMarketplace ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
                 }`}
               >
-                <div
-                  className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
-                  style={{ backgroundColor: '#336df4' }}
-                >
-                  浏
-                </div>
+                <img src="/module.png" alt="浏览模板" className="h-9 w-9 rounded-md object-cover shadow-sm" />
                 <div className="flex-1 min-w-0">
                   <p className={`text-base font-medium truncate ${isMarketplace ? "text-black" : "text-gray-500"}`}>
                     浏览模板
@@ -452,12 +442,7 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                   pathname === "/projects-showcase" ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
                 }`}
               >
-                <div
-                  className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
-                  style={{ backgroundColor: '#336df4' }}
-                >
-                  项
-                </div>
+                <img src="/presentation.png" alt="项目展示" className="h-9 w-9 rounded-md object-cover shadow-sm" />
                 <div className="flex-1 min-w-0">
                   <p className={`text-base font-medium truncate ${pathname === "/projects-showcase" ? "text-black" : "text-gray-500"}`}>
                     项目展示
@@ -475,12 +460,7 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                   pathname === "/recruitment-center" ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
                 }`}
               >
-                <div
-                  className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
-                  style={{ backgroundColor: '#336df4' }}
-                >
-                  招
-                </div>
+                <img src="/recruitment.png" alt="招募中心" className="h-9 w-9 rounded-md object-cover shadow-sm" />
                 <div className="flex-1 min-w-0">
                   <p className={`text-base font-medium truncate ${pathname === "/recruitment-center" ? "text-black" : "text-gray-500"}`}>
                     招募中心
@@ -508,12 +488,7 @@ export function LeftSidebar({ projects, activeProjectId, setActiveProjectId, sav
                 isCalendar ? "bg-white shadow-sm text-black" : "text-slate-700 hover:bg-white/50"
               }`}
             >
-              <div
-                className="flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium shadow-sm text-white"
-                style={{ backgroundColor: '#336df4' }}
-              >
-                日
-              </div>
+              <img src="/calender.png" alt="日历" className="h-8 w-8 rounded-md object-cover shadow-sm" />
               <div className="flex-1 min-w-0">
                 <p className={`text-base font-medium truncate ${isCalendar ? "text-black" : "text-gray-500"}`}>
                   查看日历
